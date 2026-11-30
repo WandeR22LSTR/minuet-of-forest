@@ -1,33 +1,70 @@
-# Single source of truth for /resume/jp/ and /resume-jp.pdf: the version that leads with Japanese coursework.
+# Single source of truth for /resume/jp/ and /resume-jp.pdf: the version that leads with Japanese.
 # Any value containing TODO(Luca) is left out of the web page and the PDF;
-# a section whose items are all TODO disappears. Do not invent entries.
-name: Luca
-# Names this resume in the switch at the top of /resume/ (Physics, Japanese).
+# a section with nothing left in it disappears. Do not invent entries.
+# The shape of sections and entries is explained at the top of resume.yaml.
+name: Luca Simeoni
+# Names this resume in the switch at the top of each resume: full name, and the short label shown.
 version: Japanese
-headline: "TODO(Luca): one-line headline"
+short: JP
 email: lsimeoni06@gmail.com
-github: https://github.com/WandeR22LSTR
+location: Providence, RI
+# The site link printed in the PDF's contact line, as a site path.
+site: /japanese/
 sections:
   - title: Education
-    items:
-      - title: "TODO(Luca): degree"
-        org: "TODO(Luca): institution"
-        location: "TODO(Luca)"
-        dates: "TODO(Luca): start to end"
+    entries:
+      - org: University of Rhode Island
+        location: Kingston, RI
+        role: GLAS Japanese B.A., Physics B.S.
+        dates: 05/2028
+        # Update after each semester's grades.
+        gpa: "3.34"
+        note: Planned study abroad in Japan, Fall 2027
+        groups:
+          - title: Japanese language and area studies
+            bullets:
+              - "JPN 401 (Fall 2026): Tobira; oral exams, recorded projects, peer review"
+              - "JPN 450 (Fall 2026): keigo self-introduction, technical glossary, role plays, team final project on Toyota"
+              - "JPN 460 (Spring 2026): weekly discussion posts and review logs in Japanese"
+              - "JPN 302 (Spring 2026): reading discussions, extensive reading report, oral exams"
+              - JPN 202 Intermediate Japanese II (Spring 2025)
+          - title: Physics and math coursework
+            bullets:
+              - Quantum Mechanics I, Modern Physics, Classical Mechanics, Computational Methods of Physics (MATLAB), advanced physics lab
+              - Multivariable Calculus, Linear Algebra, Differential Equations, Python programming
+  - title: Japanese Ability
+    bullets:
+      - 5.5 years of study, beginning at Classical High School; now in 400-level coursework
+      - Writes discussion posts, scripts, and emails in Japanese, including keigo for formal inquiries
+  - title: Experience & Leadership
+    entries:
+      - org: URI Honors Program
+        location: Kingston, RI
+        role: "Honors Project: Japanese Department Movie Nights"
+        dates: Fall 2026
         bullets:
-          - "TODO(Luca)"
-  - title: Research experience
-    items:
-      - title: "TODO(Luca): GRB research position title"
-        org: "TODO(Luca): group / institution"
-        dates: "TODO(Luca)"
+          - "Organizing Japanese Department movie nights with a fellow student: event plan, flyer, sign-ups, and venue"
+      - org: URI Catering
+        location: Kingston, RI
+        role: Student Caterer
+        dates: 01/2024 - Present
         bullets:
-          - "TODO(Luca): what you did, wording checked with your PI"
-  - title: Projects
-    items:
-      - title: "TODO(Luca): Temple of Time (once the public summary is approved)"
+          - Front-of-house service and bartending for university events; lead small teams of student workers
+  - title: Research
+    entries:
+      - org: URI Department of Physics
+        location: Kingston, RI
+        role: A&S Summer Fellow in Physics
+        dates: 05/2026 - 09/2026
         bullets:
-          - "TODO(Luca)"
+          - Built a Python pipeline that checks how gamma-ray bursts are classified, reproduced a published study, and presented the results as a poster
+  - title: Project Portfolio
+    entries:
+      - org: Portfolio Website
+        url: /
+        bullets:
+          - "TODO(Luca): what the portfolio contains, in one line"
   - title: Skills
-    items:
-      - title: "TODO(Luca): e.g. languages, tools"
+    bullets:
+      - "Languages: English (native), Japanese (5.5 years; 400-level coursework)"
+      - "Technical: Python, MATLAB, TypeScript, React, LaTeX, Git/GitHub, Microsoft Excel (advanced)"

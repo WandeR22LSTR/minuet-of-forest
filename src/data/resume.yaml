@@ -1,33 +1,85 @@
-# Single source of truth for /resume/ and /resume.pdf.
+# Single source of truth for /resume/ and /resume.pdf (the Physics version).
 # Any value containing TODO(Luca) is left out of the web page and the PDF;
-# a section whose items are all TODO disappears. Do not invent entries.
-name: Luca
-# Names this resume in the switch at the top of /resume/ (Physics, Japanese).
+# a section with nothing left in it disappears. Do not invent entries.
+#
+# Shape (the Japanese version, resume-jp.yaml, uses the same one):
+#   sections: in the order they appear. Each has a title, then entries, bullets, or both.
+#   entry keys, all optional except org:
+#     org        bold first line, before the bar
+#     location   after the bar on the first line (a place, or a department)
+#     url        a link after the bar instead, as a site path ("/") or a full address
+#     role       bold second line, then dates and GPA after bars
+#     dates, gpa
+#     note       a plain line under the role
+#     bullets    a list
+#     groups     sub-lists, each with a bold title and its own bullets
+# The contact line has email and location only, because this repo is public.
+name: Luca Simeoni
+# Names this resume in the switch at the top of each resume: full name, and the short label shown.
 version: Physics
-headline: "TODO(Luca): one-line headline"
+short: PHY
 email: lsimeoni06@gmail.com
-github: https://github.com/WandeR22LSTR
+location: Providence, RI
+# The site link printed in the PDF's contact line, as a site path.
+site: /
 sections:
+  - title: Research
+    entries:
+      - org: A&S Summer Fellows Program
+        location: URI Department of Physics
+        role: Undergraduate Researcher
+        dates: 05/2026 - 09/2026
+        note: "GRB Phenomenology: Testing the Amati Relation for Matching Type II Redshift Gamma-Ray Bursts. Advisor: Dr. Rob Coyne"
+        bullets:
+          - Built a Python pipeline (NumPy, SciPy, matplotlib) with flat-ΛCDM luminosity distances, bolometric k-corrections, and rest-frame transformations to test the empirical Amati relation as a check on T90 misclassification at high redshift
+          - "Reproduced Heussaff, Atteia & Zolnierowski (2013) on 43 Fermi GBM bursts: recovered the published correlation (r = 0.70) and 4 outliers above +2σ; a fit to the 39 non-outliers gave slope 0.48 and normalization 121 keV (published: 0.486, 118 keV)"
+          - Exported 201 HEASARC Fermi GBM bursts and hand-checked about 40 against NASA GCN Circulars for redshifts; switched to a published 43-burst sample when manual matching proved too slow
+          - "Approved to extend the pipeline as an early capstone: automated HEASARC and GCN data pulls, then the Yonetoku and Ghirlanda relations"
+          - Presented a poster at the A&S Summer Fellowship Presentation, University of Rhode Island, September 25, 2026
   - title: Education
-    items:
-      - title: "TODO(Luca): degree"
-        org: "TODO(Luca): institution"
-        location: "TODO(Luca)"
-        dates: "TODO(Luca): start to end"
+    entries:
+      - org: University of Rhode Island
+        location: Kingston, RI
+        role: Physics B.S., GLAS Japanese B.A.
+        dates: 05/2028
+        # Update after each semester's grades.
+        gpa: "3.34"
+        groups:
+          - title: Physics coursework
+            bullets:
+              - PHY 451 Quantum Mechanics I (Fall 2026)
+              - "PHY 381 advanced lab (Fall 2026): muon lifetime, photoelectric effect, Franck-Hertz, Hall effect, each with a formal lab report"
+              - PHY 410 Computational Methods of Physics (MATLAB)
+              - PHY 306 Modern Physics; PHY 322 Classical Mechanics
+              - "PHY 205H / 275H (Honors, with lab): waves, optics, thermodynamics"
+              - "PHY 204 Elementary Physics II: electricity and magnetism"
+          - title: Math and computing
+            bullets:
+              - MTH 243 Multivariable Calculus, MTH 215 Linear Algebra, MTH 244 Differential Equations; CSC 201 Introduction to Programming (Python)
+  - title: Project Portfolio
+    entries:
+      - org: Portfolio Website
+        url: /
         bullets:
-          - "TODO(Luca)"
-  - title: Research experience
-    items:
-      - title: "TODO(Luca): GRB research position title"
-        org: "TODO(Luca): group / institution"
-        dates: "TODO(Luca)"
+          - "TODO(Luca): what the portfolio contains, in one line"
+  - title: Experience & Leadership
+    entries:
+      - org: URI Honors Program
+        location: Kingston, RI
+        role: "Honors Project: Japanese Department Movie Nights"
+        dates: Fall 2026
         bullets:
-          - "TODO(Luca): what you did, wording checked with your PI"
-  - title: Projects
-    items:
-      - title: "TODO(Luca): Temple of Time (once the public summary is approved)"
+          - "Organizing Japanese Department movie nights with a fellow student: event plan, flyer, sign-ups, and venue"
+      - org: URI Catering
+        location: Kingston, RI
+        role: Student Caterer
+        dates: 01/2024 - Present
         bullets:
-          - "TODO(Luca)"
+          - Front-of-house service, deliveries, setup, and bartending for university events
+          - Lead small teams of student workers at professional events
   - title: Skills
-    items:
-      - title: "TODO(Luca): e.g. languages, tools"
+    bullets:
+      - "Programming: Python (NumPy, SciPy, matplotlib, Jupyter), MATLAB, TypeScript, React"
+      - "Experimental: data analysis and uncertainty estimates in formal lab reports"
+      - "Tools: LaTeX, Git/GitHub, VS Code, Electron, Microsoft Excel (advanced)"
+      - "Languages: English (native), Japanese (5.5 years; 400-level coursework)"

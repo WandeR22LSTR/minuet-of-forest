@@ -2,3 +2,6 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Handoff zips dropped in the repo root (may hold private details)
+/*-handoff.zip

@@ -96,14 +96,23 @@ export async function currentlySnippet() {
   return lines ? { heading: lines[0], text: lines.slice(1).join(" ") } : undefined;
 }
 
-/** The resume versions, for the switch at the top of each: name (from its data file) and address. */
+/**
+ * The resume versions, for the switch at the top of each: full name and short label (from its
+ * data file), address, PDF, and the file name the PDF downloads as.
+ */
 export function resumeVersions() {
-  const label = (raw: string, fallback: string) => {
-    const v = (parse(raw) as { version?: unknown } | null)?.version;
+  const field = (raw: string, key: string, fallback: string) => {
+    const v = (parse(raw) as Record<string, unknown> | null)?.[key];
     return typeof v === "string" && v.trim() && !isTodo(v) ? v : fallback;
   };
   return [
-    { label: label(resumeRaw, "Physics"), href: "/resume/", pdf: "/resume.pdf" },
-    { label: label(resumeJpRaw, "Japanese"), href: "/resume/jp/", pdf: "/resume-jp.pdf" },
+    {
+      label: field(resumeRaw, "version", "Physics"), short: field(resumeRaw, "short", "PHY"),
+      href: "/resume/", pdf: "/resume.pdf", download: "Simeoni_Resume_Physics.pdf",
+    },
+    {
+      label: field(resumeJpRaw, "version", "Japanese"), short: field(resumeJpRaw, "short", "JP"),
+      href: "/resume/jp/", pdf: "/resume-jp.pdf", download: "Simeoni_Resume_Japanese.pdf",
+    },
   ];
 }

@@ -4,4 +4,26 @@ description: "[description]"
 draft: true
 ---
 
-[text]
+<!-- Structure only. Luca writes the prose. Starts with this semester; earlier semesters come in as Luca's previous personal webpages, embedded below. -->
+
+TODO(Luca): one paragraph on this semester's Japanese.
+
+## Fall 2026
+
+### JPN 401
+
+TODO(Luca): Tobira, oral exams, recorded projects, peer review.
+
+### JPN 450
+
+TODO(Luca): keigo self-introduction, technical glossary, role plays, the team final project (details on the Projects page).
+
+### Outside class
+
+TODO(Luca): the movie nights Honors project, in a line (details on the Projects page).
+
+## Earlier semesters
+
+<!-- Luca's previous personal webpages go here as embeds. An embed must be a page on this site (npm run check refuses outside ones): copy each old page into public/japanese/archive/<name>/ (or rebuild it as a page in this folder), then embed it with an <iframe> pointing at its site path, or link to it. One line of context above each. -->
+
+TODO(Luca): which earlier pages to bring in, and a line about each.

@@ -14,6 +14,7 @@ const PATTERNS = [
   ["private key", /BEGIN [A-Z ]*PRIVATE KEY/g],
   ["SSH alias / user@host", /\b[a-z_][\w-]*@(?!v?\d)(?!anthropic\.com|users\.noreply)[a-z][\w-]*(?:\.local|\.lan|\.home)?\b(?!\.)/g],
   ["phone number", /\+\d{1,3}[\s-]?\(?\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}/g],
+  ["phone number (US)", /\(\d{3}\)[\s.-]?\d{3}[\s.-]\d{4}\b|\b\d{3}[.-]\d{3}[.-]\d{4}\b/g],
   ["time-of-day schedule", /\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g],
   ["cron expression", /^\s*(?:[\d*\/,-]+\s+){4}[\d*\/,-]+\s+\S/gm],
 ];

@@ -60,6 +60,8 @@ for (const pdf of ["dist/resume.pdf", "dist/resume-jp.pdf"]) {
   if (!(await exists(pdf))) { errors.push(`missing ${pdf}`); continue; }
   const b = (await readFile(pdf)).toString("latin1");
   if (!b.includes(siteRoot)) errors.push(`${pdf}: no link back to the site`);
+  const pages = b.match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+  if (pages !== 1) errors.push(`${pdf}: ${pages} pages; the resume must fit on one`);
   if (NOCTURNE_URL && b.includes(NOCTURNE_URL)) errors.push(`${pdf}: contains Nocturne URL`);
 }
 

@@ -3,6 +3,13 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.2 (2026-11-30)
+- **Both resumes filled in** from the applications side's final versions: Physics leads with Research, Japanese with Education and Japanese Ability. The portfolio line stays out (`TODO(Luca)`) until it's written.
+- **Resume page:** a `PHY | JP` switch at the top right (each version keeps its own address, so links and Back work), the resume in the site's colours with a Trebuchet MS typeface, and one **Download PDF** button at the bottom that follows the version shown (`Simeoni_Resume_Physics.pdf`, `Simeoni_Resume_Japanese.pdf`).
+- **New resume data shape:** ordered sections, each with entries (`org`, `location` or `url`, `role`, `dates`, `gpa`, `note`, `bullets`, `groups` of sub-lists) and/or plain bullets. Explained at the top of `resume.yaml`; still edited in Lens under **Data files**.
+- **PDFs** are still built from the data, now as the plain one-page resume (Arial, black text, grey rules, US Letter) rather than a print of the styled page. No phone number on the page or in the PDFs.
+- Checks: each PDF must be exactly one page; the privacy scan also catches US-style phone numbers.
+
 ## 0.9.1 (2026-11-13)
 - **Japanese** joins the top bar as a fifth section (`/japanese/`), for coursework, language progress, projects and writing samples.
   - The landing page is a Lens page: an introduction, an automatic list of the section's published pages (new `page-list` block), and a button to the Japanese resume.

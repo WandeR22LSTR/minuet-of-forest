@@ -4,30 +4,26 @@ description: "[description]"
 draft: true
 ---
 
-<!-- Structure only. Luca writes the prose. One section per course, newest first; the courses are the ones on the Japanese resume. Delete a section you don't want public. -->
+<!-- Structure only. Luca writes the prose. Starts with this semester; earlier semesters come in as Luca's previous personal webpages, embedded below. -->
 
-TODO(Luca): one paragraph on how the coursework fits together.
+TODO(Luca): one paragraph on this semester's Japanese.
 
-## JPN 401 (Fall 2026)
+## Fall 2026
 
-TODO(Luca): textbook (Tobira), what the course covered, oral exams and recorded projects. Link any writing sample or project page.
+### JPN 401
 
-## JPN 450 (Fall 2026)
+TODO(Luca): Tobira, oral exams, recorded projects, peer review.
 
-TODO(Luca): keigo self-introduction, technical glossary, role plays, the team final project.
+### JPN 450
 
-## JPN 460 (Spring 2026)
+TODO(Luca): keigo self-introduction, technical glossary, role plays, the team final project (details on the Projects page).
 
-TODO(Luca): weekly discussion posts and review logs.
+### Outside class
 
-## JPN 302 (Spring 2026)
+TODO(Luca): the movie nights Honors project, in a line (details on the Projects page).
 
-TODO(Luca): reading discussions, extensive reading report, oral exams.
+## Earlier semesters
 
-## JPN 202 Intermediate Japanese II (Spring 2025)
+<!-- Luca's previous personal webpages go here as embeds. An embed must be a page on this site (npm run check refuses outside ones): copy each old page into public/japanese/archive/<name>/ (or rebuild it as a page in this folder), then embed it with an <iframe> pointing at its site path, or link to it. One line of context above each. -->
 
-TODO(Luca)
-
-## Earlier study
-
-TODO(Luca): high school and first-year courses, in a line or two.
+TODO(Luca): which earlier pages to bring in, and a line about each.

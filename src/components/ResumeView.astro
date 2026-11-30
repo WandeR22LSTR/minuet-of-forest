@@ -1,83 +1,179 @@
 ---
-// Renders resume.yaml. Used for the web page and, via print media, the PDF.
+// Renders a resume data file (resume.yaml, resume-jp.yaml; shape explained at the top of
+// resume.yaml). On screen it uses the site's style; print media, which scripts/build-pdfs.mjs
+// uses for the PDF, gives the plain one-page resume: Arial, black text, grey rules, US Letter.
 import { parse } from "yaml";
 import { clean, url, resumeVersions } from "../lib/site";
 import { SITE } from "../../site.config.mjs";
 
-interface Item { title?: string; org?: string; location?: string; dates?: string; bullets?: string[] }
-interface Doc { name?: string; headline?: string; email?: string; github?: string; sections?: { title: string; items?: Item[] }[] }
+interface Group { title?: string; bullets?: string[] }
+interface Entry {
+  org?: string; location?: string; url?: string; role?: string; dates?: string; gpa?: string | number;
+  note?: string; bullets?: string[]; groups?: Group[];
+}
+interface Section { title?: string; entries?: Entry[]; bullets?: string[] }
+interface Doc { name?: string; email?: string; location?: string; site?: string; sections?: Section[] }
 interface Props { raw: string; pdf: string; pageTitle: string; empty: string }
 const { raw, pdf, pageTitle, empty } = Astro.props;
 const versions = resumeVersions();
+const current = versions.find((v) => v.pdf === pdf) ?? versions[0];
 const d = (clean(parse(raw)) ?? {}) as Doc;
-const sections = (d.sections ?? []).filter((s) => s.items?.some((i) => i.title));
-const siteUrl = new URL(url("/"), SITE).href;
-const pageUrl = new URL(Astro.url.pathname, SITE).href;
+
+// Links are absolute so that they still point at the live site from inside the PDF.
+const abs = (path: string) => (/^https?:\/\//.test(path) ? path : new URL(url(path), SITE).href);
 const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const sections = (d.sections ?? [])
+  .map((s) => ({
+    title: s.title,
+    bullets: s.bullets ?? [],
+    entries: (s.entries ?? [])
+      .filter((e) => e.org)
+      .map((e) => ({ ...e, groups: (e.groups ?? []).filter((g) => g.title || g.bullets?.length) })),
+  }))
+  .filter((s) => s.title && (s.entries.length || s.bullets.length));
+const roleLine = (e: Entry) => [e.role, e.dates, e.gpa !== undefined && `GPA: ${e.gpa}`].filter(Boolean) as string[];
 ---
 <article class="resume">
   <header class="resume-head">
+    <nav class="versions" aria-label="Resume version">
+      <ul>
+        {versions.map((v) => (
+          <li>
+            <a href={url(v.href)} aria-current={v.pdf === current.pdf ? "page" : undefined}>
+              {v.short}<span class="sr-only"> ({v.label})</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <h1>{d.name}</h1>
     <p class="sr-only">{pageTitle}</p>
-    {d.headline && <p class="headline">{d.headline}</p>}
-    <ul class="contact">
-      {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
-      <li><a href={pageUrl}>{host(siteUrl)}</a></li>
-      {d.github && <li><a href={d.github}>{host(d.github)}</a></li>}
-    </ul>
-    <div class="actions">
-      <a class="button" href={url(pdf)} download>Download PDF</a>
-      <nav class="versions" aria-label="Resume version">
-        <span class="versions-label">Version</span>
-        <ul>
-          {versions.map((v) => (
-            <li><a href={url(v.href)} aria-current={v.pdf === pdf ? "page" : undefined}>{v.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <p class="contact">
+      {d.email && <a href={`mailto:${d.email}`}>{d.email}</a>}
+      {d.email && d.location && <span class="sep"> | </span>}
+      {d.location && <span>{d.location}</span>}
+      {d.site && (
+        <span class="print-only">
+          <span class="sep"> | </span><a href={abs(d.site)}>{host(abs(d.site))}</a>
+        </span>
+      )}
+    </p>
   </header>
+
   {sections.length === 0 && <p class="muted">{empty}</p>}
   {sections.map((s) => (
     <section>
       <h2>{s.title}</h2>
-      {s.items!.filter((i) => i.title).map((i) => (
-        <div class="item">
-          <div class="item-head">
-            <h3>{i.title}{i.org && <span class="org">, {i.org}</span>}</h3>
-            {i.dates && <p class="dates">{i.dates}</p>}
-          </div>
-          {i.location && <p class="muted loc">{i.location}</p>}
-          {i.bullets && <ul>{i.bullets.map((b) => <li>{b}</li>)}</ul>}
+      {s.entries.map((e) => (
+        <div class="entry">
+          <h3 class="org">
+            {e.org}
+            {e.location && <><span class="sep"> | </span>{e.location}</>}
+            {e.url && <><span class="sep"> | </span><a class="org-link" href={abs(e.url)}>{host(abs(e.url))}</a></>}
+          </h3>
+          {roleLine(e).length > 0 && (
+            <p class="role">
+              {roleLine(e).map((part, i) => <>{i > 0 && <span class="sep"> | </span>}{part}</>)}
+            </p>
+          )}
+          {e.note && <p class="note">{e.note}</p>}
+          {e.bullets && <ul>{e.bullets.map((b) => <li>{b}</li>)}</ul>}
+          {e.groups.map((g) => (
+            <>
+              {g.title && <h4 class="sub">{g.title}</h4>}
+              {g.bullets && <ul>{g.bullets.map((b) => <li>{b}</li>)}</ul>}
+            </>
+          ))}
         </div>
       ))}
+      {s.bullets.length > 0 && <ul class="list">{s.bullets.map((b) => <li>{b}</li>)}</ul>}
     </section>
   ))}
+
+  <footer class="resume-foot">
+    <a class="button" href={url(current.pdf)} download={current.download}>
+      Download PDF<span class="sr-only"> ({current.label})</span>
+    </a>
+  </footer>
 </article>
+
 <style>
-  .resume { background: var(--white); border: 1px solid var(--sage); border-radius: 8px; padding: 1.5rem; }
-  .resume h1 { margin: 0; }
-  .headline { margin: 0.25rem 0; font-size: 1.1rem; }
-  .contact { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-  .resume h2 { font-size: 1.15rem; border-bottom: 2px solid var(--sage); padding-bottom: 0.2rem; margin-top: 1.5rem; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0.75rem 0 0; }
-  .versions { display: flex; align-items: center; gap: 0.5rem; }
-  .versions-label { color: var(--muted); font-size: 0.9rem; }
+  /* Screen: the site's colours and rules, in the resume's own typeface. */
+  .resume {
+    background: var(--white); border: 1px solid var(--sage); border-radius: 8px;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    font-family: "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .resume-head { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; align-items: start; }
+  .resume-head > p { grid-column: 1 / -1; }
+  .resume h1 {
+    grid-column: 1; grid-row: 1; margin: 0; padding-bottom: 0.3rem;
+    font-family: inherit; font-weight: 700; font-size: clamp(1.6rem, 5vw, 2.1rem); letter-spacing: 0;
+  }
+  .contact { margin: 0.4rem 0 0; padding-top: 0.4rem; border-top: 3px solid var(--forest); }
+  .sep { color: var(--muted); }
+  .print-only { display: none; }
+
+  /* The version switch, top right: PHY | JP. Each version has its own address, so links and Back work. */
+  .versions { grid-column: 2; grid-row: 1; align-self: center; }
   .versions ul { list-style: none; display: flex; margin: 0; padding: 0; border: 2px solid var(--forest); border-radius: 6px; overflow: hidden; }
-  .versions a { display: block; padding: 0.3rem 0.8rem; color: var(--forest); text-decoration: none; font-weight: 600; }
+  .versions li + li { border-left: 2px solid var(--forest); }
+  .versions a {
+    display: block; min-width: 3rem; padding: 0.35rem 0.75rem; text-align: center;
+    color: var(--forest); text-decoration: none; font-weight: 700; letter-spacing: 0.04em;
+  }
   .versions a:hover { background: var(--sage); color: var(--forest); }
   .versions a[aria-current="page"] { background: var(--forest); color: var(--white); }
-  .item { margin-bottom: 0.9rem; }
-  .item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; align-items: baseline; }
-  .item h3 { font-size: 1rem; margin: 0; color: var(--text); }
-  .org { font-weight: 400; }
-  .dates, .loc { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .item ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+  .versions a:focus-visible { outline-offset: -5px; outline-color: var(--white); }
+  .versions a:not([aria-current]):focus-visible { outline-color: var(--forest); }
+
+  .resume h2 {
+    font-family: inherit; font-weight: 700; font-size: 1.15rem; letter-spacing: 0;
+    margin: 1.6rem 0 0.6rem; padding-bottom: 0.25rem; border-bottom: 2px solid var(--sage);
+  }
+  .entry + .entry { margin-top: 1rem; }
+  .resume h3 { margin: 0; font-size: 1rem; color: var(--text); }
+  .org-link { font-weight: 400; }
+  .role { margin: 0; font-weight: 700; }
+  .role .sep, .org .sep { font-weight: 400; }
+  .note { margin: 0.15rem 0 0; }
+  .resume h4 { margin: 0.6rem 0 0; font-size: 0.95rem; color: var(--forest); }
+  .resume section ul { margin: 0.3rem 0 0; padding-left: 1.25rem; }
+  .resume section li + li { margin-top: 0.15rem; }
+  .resume-foot { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--sage); }
+
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Print (and the PDF): the plain resume, matching the applications side's printed version. */
+  @page resume { size: Letter; margin: 0.5in 0.5in 0.45in 0.5in; }
   @media print {
-    .resume { border: 0; padding: 0; }
-    .actions { display: none; }
-    .item { break-inside: avoid; }
-    .contact a::after { content: none; }
+    .resume {
+      page: resume; border: 0; border-radius: 0; padding: 0; background: none; color: #000;
+      font-family: Arial, "Liberation Sans", sans-serif; font-size: 10pt; line-height: 1.22;
+    }
+    .resume-head { display: block; }
+    .versions, .resume-foot { display: none; }
+    .print-only { display: inline; }
+    .resume a { color: inherit; text-decoration: none; }
+    .sep { color: inherit; }
+    .resume h1 {
+      font-size: 16.5pt; font-weight: 400; color: #000; padding-bottom: 1px; border-bottom: 2.5px solid #a8a8a8;
+    }
+    .contact { margin: 2px 0 0; padding: 0; border: 0; }
+    .resume h2 {
+      font-size: 12pt; font-weight: 400; color: #000;
+      margin: 8px 0 4px; padding-bottom: 3px; border-bottom: 1.2px solid #a8a8a8;
+    }
+    .entry + .entry { margin-top: 0; }
+    .entry { margin-bottom: 4px; }
+    .resume h3, .resume h4 { color: #000; font-size: inherit; line-height: inherit; }
+    .note { margin: 0; }
+    .resume h4 { margin: 5px 0 0; }
+    .resume section ul { margin: 1px 0 0; padding-left: 22px; }
+    .resume section li + li { margin-top: 0; }
+    .role .sep, .org .sep { font-weight: inherit; }
+    .entry, h2 { break-inside: avoid; }
+    h2 { break-after: avoid; }
   }
 </style>

@@ -63,7 +63,7 @@ sections:
       - org: Portfolio Website
         url: /
         bullets:
-          - "TODO(Luca): what the portfolio contains, in one line"
+          - Personal site with documentation for my software projects, a portfolio of my Japanese study, and my resume and CV to view and download
   - title: Skills
     bullets:
       - "Languages: English (native), Japanese (5.5 years; 400-level coursework)"

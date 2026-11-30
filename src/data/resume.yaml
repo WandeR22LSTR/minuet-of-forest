@@ -61,7 +61,7 @@ sections:
       - org: Portfolio Website
         url: /
         bullets:
-          - "TODO(Luca): what the portfolio contains, in one line"
+          - Personal site with documentation for my software projects, a portfolio of my Japanese study, and my resume and CV to view and download
   - title: Experience & Leadership
     entries:
       - org: URI Honors Program

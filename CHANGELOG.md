@@ -3,6 +3,9 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.3 (2026-11-30)
+- Both resumes: the Project Portfolio line is written.
+
 ## 0.9.2 (2026-11-30)
 - **Both resumes filled in** from the applications side's final versions: Physics leads with Research, Japanese with Education and Japanese Ability. The portfolio line stays out (`TODO(Luca)`) until it's written.
 - **Resume page:** a `PHY | JP` switch at the top right (each version keeps its own address, so links and Back work), the resume in the site's colours with a Trebuchet MS typeface, and one **Download PDF** button at the bottom that follows the version shown (`Simeoni_Resume_Physics.pdf`, `Simeoni_Resume_Japanese.pdf`).

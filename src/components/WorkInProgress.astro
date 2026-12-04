@@ -1,0 +1,83 @@
+---
+// The "in progress" block: a calm card shown on a page or section that is linked from the site
+// but not finished yet. Driven by data, never hard-coded on a page:
+//   - Markdown pages (Japanese, Garden, docs, research): `status: wip` in the frontmatter, with
+//     an optional `wip:` object (blurb, links, eta, content: hide | show). `status: live` removes it.
+//   - Lens pages: the `wip` block type (.lens/blocks.json), whose Status switch does the same.
+// Values that still contain TODO(Luca) are left out, so an unwritten blurb never shows.
+import { url, copy, isTodo } from "../lib/site";
+
+interface Link { label: string; href: string }
+interface Props {
+  /** Section name. Leave it out on a page whose own h1 already names the section. */
+  title?: string;
+  /** One line on what's coming. Written by Luca. */
+  blurb?: string;
+  /** Anything already real: a related page, a PDF, a GitHub profile. */
+  links?: Link[];
+  /** Only if Luca gives a date; never invented. Rendered as written. */
+  eta?: string;
+}
+const { title, blurb, links = [], eta } = Astro.props;
+const shown = (v?: string) => (v && v.trim() && !isTodo(v) ? v : undefined);
+const href = (h: string) => (h.startsWith("/") ? url(h) : h);
+const real = links.filter((l) => shown(l.label) && shown(l.href));
+const label = shown(copy.wip?.label);
+---
+<section class="wip not-content" aria-label={shown(title) ?? label}>
+  {label && <p class="wip-tag"><span class="wip-badge">{label}</span></p>}
+  {shown(title) && <h2>{title}</h2>}
+  {shown(blurb) && <p class="wip-blurb">{blurb}</p>}
+  {shown(eta) && <p class="wip-eta">{eta}</p>}
+  {real.length > 0 && (
+    <ul class="wip-links">
+      {real.map((l) => <li><a href={href(l.href)}>{l.label}</a></li>)}
+    </ul>
+  )}
+  <slot />
+</section>
+
+<style>
+  .wip {
+    background: var(--white);
+    border: 1px solid var(--sage);
+    border-inline-start: 4px solid var(--forest);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-block: 1rem;
+    max-width: 40rem;
+    color: var(--text);
+  }
+  .wip > :first-child { margin-top: 0; }
+  .wip > :last-child { margin-bottom: 0; }
+  .wip-tag { margin: 0 0 0.5rem; }
+  .wip h2 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.35rem;
+    color: var(--forest);
+  }
+  .wip-blurb { margin: 0 0 0.5rem; }
+  .wip-eta { margin: 0 0 0.5rem; font-size: 0.95rem; color: var(--muted); }
+  /* Its own copy of the site's .tag pill: global.css isn't loaded on docs and research pages. */
+  .wip-badge {
+    display: inline-block;
+    background: var(--sage);
+    color: var(--forest);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+  }
+  .wip-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .wip-links a { overflow-wrap: anywhere; }
+  .wip :global(p) { overflow-wrap: anywhere; }
+</style>

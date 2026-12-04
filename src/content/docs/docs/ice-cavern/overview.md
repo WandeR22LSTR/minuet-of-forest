@@ -1,7 +1,17 @@
 ---
 title: "Overview"
 description: "[Ice Cavern: overview]"
-draft: true
+draft: false
+# In progress: the page is live and linked, showing the "in progress" block. Its body stays
+# hidden while content is hide; set show to put it under the block. status: live removes the block.
+status: wip
+wip:
+  blurb: "TODO(Luca): one line on what's coming"
+  # links:
+  #   - label: "..."
+  #     href: /resume.pdf
+  # eta: only if you have a date
+  content: hide
 sidebar:
   order: 1
 ---

@@ -379,6 +379,51 @@
           "help": "Lists the Japanese section's published pages (src/content/japanese/), with their descriptions. Add pages in Lens: Japanese (Markdown) \u2192 + New page here."
         }
       }
+    },
+    "wip": {
+      "label": "In progress",
+      "layout": {
+        "col": 1,
+        "span": 12
+      },
+      "props": {
+        "status": {
+          "kind": "enum",
+          "label": "Status",
+          "options": [
+            "wip",
+            "live"
+          ],
+          "default": "wip",
+          "help": "wip shows this block. Switch to live when the section is ready: the block disappears, with no code change."
+        },
+        "title": {
+          "kind": "text",
+          "label": "Section name",
+          "default": "[section name]",
+          "maxLength": 80,
+          "help": "Leave empty when the page's own heading already names the section."
+        },
+        "blurb": {
+          "kind": "text",
+          "label": "What's coming (one line)",
+          "default": "[one line on what's coming]",
+          "maxLength": 200
+        },
+        "links": {
+          "kind": "markdown",
+          "label": "Links to what's already there (optional)",
+          "default": "",
+          "help": "A Markdown list of links, one per line: - [Resume PDF](/resume.pdf). Site paths or full https:// links."
+        },
+        "eta": {
+          "kind": "text",
+          "label": "Expected (optional)",
+          "default": "",
+          "maxLength": 80,
+          "help": "Only if you have a date, written as you want it shown. Leave empty otherwise."
+        }
+      }
     }
   }
 }

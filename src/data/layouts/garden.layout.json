@@ -25,6 +25,21 @@
           }
         },
         {
+          "id": "garden-wip",
+          "type": "wip",
+          "props": {
+            "status": "wip",
+            "title": "",
+            "blurb": "TODO(Luca): one line on what's coming",
+            "links": "",
+            "eta": ""
+          },
+          "layout": {
+            "col": 1,
+            "span": 12
+          }
+        },
+        {
           "id": "garden-text",
           "type": "text",
           "props": {

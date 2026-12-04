@@ -54,6 +54,8 @@ export default defineConfig({
         { tag: "link", attrs: { rel: "manifest", href: asset("/site.webmanifest") } },
       ],
       pagefind: false,
+      // Work-in-progress pages (status: wip) drop their table of contents while their body is hidden.
+      routeMiddleware: "./src/routeData.ts",
       customCss: ["katex/dist/katex.min.css", "./src/styles/tokens.css", "./src/styles/starlight.css"],
       components: {
         ThemeSelect: "./src/components/starlight/Empty.astro",
@@ -61,6 +63,7 @@ export default defineConfig({
         SiteTitle: "./src/components/starlight/SiteTitle.astro",
         SocialIcons: "./src/components/starlight/SiteNav.astro",
         Footer: "./src/components/starlight/Footer.astro",
+        MarkdownContent: "./src/components/starlight/MarkdownContent.astro",
       },
       sidebar: [
         {

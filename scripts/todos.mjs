@@ -27,3 +27,17 @@ console.log(`\n${placeholders} placeholder(s) shown on the site.`);
 const drafts = await draftFiles();
 console.log(`\n${count} TODO(Luca) item(s).\n\nDraft pages (excluded from the build):`);
 for (const d of drafts) console.log(`  ${routeOf(d)}  (${d})`);
+
+// Work in progress: Markdown pages with `status: wip`, and Lens "in progress" blocks still on wip.
+console.log("\nIn progress (live, showing the in-progress block):");
+for (const f of files.filter((f) => /\.mdx?$/.test(f))) {
+  const fm = (await readFile(f, "utf8")).match(/^---\n([\s\S]*?)\n---/);
+  if (fm && /^status:\s*wip\s*$/m.test(fm[1])) console.log(`  ${routeOf(f)}  (${f})`);
+}
+for (const f of files.filter((f) => f.endsWith(".layout.json"))) {
+  const walkBlocks = (bs) => bs.flatMap((b) => [b, ...walkBlocks(b.children ?? [])]);
+  const layout = JSON.parse(await readFile(f, "utf8"));
+  for (const b of layout.sections.flatMap((s) => walkBlocks(s.blocks))) {
+    if (b.type === "wip" && b.props?.status !== "live") console.log(`  ${layout.page} page, block ${b.id}  (${f})`);
+  }
+}

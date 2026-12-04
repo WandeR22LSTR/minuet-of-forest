@@ -6,7 +6,7 @@ draft: false
 # hidden while content is hide; set show to put it under the block. status: live removes the block.
 status: wip
 wip:
-  blurb: "TODO(Luca): one line on what's coming"
+  blurb: "This semester's JPN 401 and 450, with earlier semesters to follow."
   # links:
   #   - label: "..."
   #     href: /resume.pdf

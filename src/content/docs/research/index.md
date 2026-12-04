@@ -7,7 +7,7 @@ draft: false
 # hidden while content is hide; set show to put it under the block. status: live removes the block.
 status: wip
 wip:
-  blurb: "TODO(Luca): one line on what's coming"
+  blurb: "Summer fellowship on GRB phenomenology: the Amati relation for Type II GRBs with matching redshifts. Write-up coming."
   # links:
   #   - label: "..."
   #     href: /resume.pdf

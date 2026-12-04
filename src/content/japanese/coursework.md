@@ -1,7 +1,17 @@
 ---
 title: Coursework
 description: "[description]"
-draft: true
+draft: false
+# In progress: the page is live and linked, showing the "in progress" block. Its body stays
+# hidden while content is hide; set show to put it under the block. status: live removes the block.
+status: wip
+wip:
+  blurb: "This semester's JPN 401 and 450, with earlier semesters to follow."
+  # links:
+  #   - label: "..."
+  #     href: /resume.pdf
+  # eta: only if you have a date
+  content: hide
 ---
 
 <!-- Structure only. Luca writes the prose. Starts with this semester; earlier semesters come in as Luca's previous personal webpages, embedded below. -->

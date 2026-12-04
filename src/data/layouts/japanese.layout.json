@@ -25,6 +25,21 @@
           }
         },
         {
+          "id": "japanese-wip",
+          "type": "wip",
+          "props": {
+            "status": "wip",
+            "title": "",
+            "blurb": "TODO(Luca): one line on what's coming",
+            "links": "",
+            "eta": ""
+          },
+          "layout": {
+            "col": 1,
+            "span": 12
+          }
+        },
+        {
           "id": "ja-text",
           "type": "text",
           "props": {

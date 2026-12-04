@@ -116,3 +116,9 @@ export function resumeVersions() {
     },
   ];
 }
+
+/** Work-in-progress state of a content entry's data (status: wip, see src/content.config.ts). */
+export function wipState(data: { status?: string; wip?: { content?: string } }) {
+  const wip = data.status === "wip";
+  return { wip, showBody: !wip || data.wip?.content === "show" };
+}

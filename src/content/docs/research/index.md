@@ -1,8 +1,18 @@
 ---
 title: Research
 description: "[description of the research page]"
-# Keep as a draft until your PI has approved the wording.
-draft: true
+# Body stays hidden (wip content: hide) until your PI has approved the wording.
+draft: false
+# In progress: the page is live and linked, showing the "in progress" block. Its body stays
+# hidden while content is hide; set show to put it under the block. status: live removes the block.
+status: wip
+wip:
+  blurb: "Summer fellowship on GRB phenomenology: the Amati relation for Type II GRBs with matching redshifts. Write-up coming."
+  # links:
+  #   - label: "..."
+  #     href: /resume.pdf
+  # eta: only if you have a date
+  content: hide
 sidebar:
   order: 1
   label: GRB fellowship

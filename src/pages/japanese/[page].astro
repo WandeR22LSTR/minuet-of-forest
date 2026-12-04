@@ -3,13 +3,16 @@
 // Drafts are only built in development. The section's landing page is japanese.astro.
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { japanesePages, url } from "../../lib/site";
+import { japanesePages, url, wipState } from "../../lib/site";
+import WorkInProgress from "../../components/WorkInProgress.astro";
 
 export async function getStaticPaths() {
   return (await japanesePages()).map((entry) => ({ params: { page: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+// status: wip shows the "in progress" block; the body stays off the page unless wip.content is show.
+const { wip, showBody } = wipState(entry.data);
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 ---
 <Base title={entry.data.title} description={entry.data.description} draft={entry.data.draft}>
@@ -17,6 +20,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-GB", { year: "numeric", month:
     <p class="muted"><a href={url("/japanese/")}>Japanese</a></p>
     <h1>{entry.data.title}</h1>
     {entry.data.updated && <p class="muted">Last updated <time datetime={entry.data.updated.toISOString().slice(0, 10)}>{fmt(entry.data.updated)}</time></p>}
-    <Content />
+    {wip && <WorkInProgress blurb={entry.data.wip?.blurb} links={entry.data.wip?.links} eta={entry.data.wip?.eta} />}
+    {showBody && <Content />}
   </article>
 </Base>

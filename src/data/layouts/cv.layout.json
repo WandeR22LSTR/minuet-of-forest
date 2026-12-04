@@ -23,6 +23,21 @@
             "col": 1,
             "span": 12
           }
+        },
+        {
+          "id": "cv-wip",
+          "type": "wip",
+          "props": {
+            "status": "wip",
+            "title": "",
+            "blurb": "Research and project highlights are being written. The resume is ready now.",
+            "links": "",
+            "eta": ""
+          },
+          "layout": {
+            "col": 1,
+            "span": 12
+          }
         }
       ]
     },

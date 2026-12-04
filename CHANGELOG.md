@@ -3,6 +3,15 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.4 (2026-12-04)
+- **In-progress pages instead of missing ones.** Unfinished areas are now live and linked, each showing a calm "In progress" card (`src/components/WorkInProgress.astro`) in place of a 404 or nothing:
+  - `/research/` (with Code and notebooks, and Capstone), the four Japanese pages, and each project's docs Overview (Temple of Time, Prelude of Light, Saria's Song, Ice Cavern, Minuet of Forest).
+  - The Garden, CV and Japanese landing pages carry the same card as a Lens block.
+- **Driven by data, switched off in Lens.** Markdown pages: `status: wip` in the frontmatter, with an optional `wip:` (`blurb`, `links`, `eta`, `content: hide | show`); `status: live` removes the card. Lens pages: the new **In progress** block, whose Status switch does the same. Bodies stay hidden (`content: hide`) until they're ready, and so do their tables of contents.
+- Blurbs written for Research, the four Japanese pages, the project overviews, Garden and CV. Research code, Capstone and the Japanese landing page keep `TODO(Luca)`, which never shows, so those cards show only their label. The label is `wip.label` in `copy.yaml`.
+- Japanese page list: in-progress pages are tagged, and a description that's still a bare `[placeholder]` isn't listed.
+- `npm run todos` lists every in-progress page and block.
+
 ## 0.9.3 (2026-11-30)
 - Both resumes: the Project Portfolio line is written.
 

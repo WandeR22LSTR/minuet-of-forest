@@ -18,6 +18,9 @@ resume_jp:
   description: "[description of the Japanese resume page]"
 capstone_log:
   description: "[description of the capstone progress log]"
+# The "in progress" block on unfinished pages and sections (status: wip). Its label; Luca's to change.
+wip:
+  label: "In progress"
 not_found:
   title: "[404 title]"
   text: "[404 message]"

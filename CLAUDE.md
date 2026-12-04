@@ -6,7 +6,7 @@ This project uses Lens of Truth; see `.lens/CLAUDE.md`.
 
 ## Hard rules
 - Never put private information in this repo: no IP addresses, tailnet or host names, MAC addresses, SSH aliases, usernames of machines, schedules, tokens, webhooks, Discord IDs, home address, phone number. `npm run scan` checks for these.
-- Never invent content. Resume bullets, dates, research claims, publications, grades, affiliations and links come from Luca. Use `TODO(Luca)` placeholders and mark unfinished pages `draft: true`; drafts are excluded from the production build and navigation.
+- Never invent content. Resume bullets, dates, research claims, publications, grades, affiliations and links come from Luca. Use `TODO(Luca)` placeholders and mark unfinished pages `draft: true`; drafts are excluded from the production build and navigation. An unfinished page that should still be linked gets `status: wip` instead (the In progress card, body hidden; see `.lens/CLAUDE.md`).
 - Luca writes all prose on the site, including the docs write-up. You build structure, outlines and layout only; any text a visitor reads goes in as a `[placeholder]` (in `src/data/copy.yaml` where possible).
 - No paid services, no analytics or trackers, no third-party scripts, no CDN fonts. Everything is self-hosted and works offline once built.
 - Do not touch GitHub settings or any account. Luca does that; the steps are in `DEPLOY.md`.

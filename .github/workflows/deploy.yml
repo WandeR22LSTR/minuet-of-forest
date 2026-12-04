@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Pull requests run the same build and checks (build, check, scan, a11y) but never deploy,
+  # so a branch can be tested without building on a local machine.
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -29,11 +32,13 @@ jobs:
       - run: npm run check
       - run: npm run scan
       - run: npm run a11y
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

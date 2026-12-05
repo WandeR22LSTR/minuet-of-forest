@@ -1,0 +1,6 @@
+# Whole sections of the site (the top bar's Docs, CV, Garden, Japanese, About).
+# draft: true takes a section off the public site entirely: its pages aren't built, and it
+# leaves the top bar and the homepage. It still shows in development, and in Lens with the
+# Drafts switch on. Set draft: false (or remove the entry) to publish it.
+garden:
+  draft: true

@@ -5,9 +5,12 @@ import { createRequire } from "node:module";
 import { serve } from "./serve.mjs";
 import { launch } from "./browser.mjs";
 import { NOCTURNE_URL } from "../site.config.mjs";
+import { draftSections } from "./lib.mjs";
 
 const axeSource = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const PAGES = ["/", "/docs/", "/cv/", "/garden/", "/japanese/", "/about/", "/research/", "/japanese/coursework/", "/docs/temple-of-time/overview/", "/resume/", "/resume/jp/", "/404.html"];
+const hidden = await draftSections();
+const PAGES = ["/", "/docs/", "/cv/", "/garden/", "/japanese/", "/about/", "/research/", "/japanese/coursework/", "/docs/temple-of-time/overview/", "/resume/", "/resume/jp/", "/404.html"]
+  .filter((p) => !hidden.includes(p.split("/")[1])); // draft sections aren't built
 const srv = await serve();
 const browser = await launch();
 let failed = false;

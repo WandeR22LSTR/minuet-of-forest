@@ -23,6 +23,7 @@ Light, easy on the eyes: warm off-white, sage tints, dark forest green as the ma
 - `docs/`: roadmap to 1.0 (`roadmap.md`), site plan (`site-plan.md`: the five sections Docs, CV, Garden, Japanese, About), handoff 01, design spec, logo spec, sibling projects, Temple of Time summary and outline, Lens of Truth handoff (`lens-of-truth-handoff.md`)
 - `site.config.mjs`: SITE, BASE, NOCTURNE_URL
 - `src/data/copy.yaml`: site copy (except the Lens pages', which is in their layouts), as `[placeholders]` until Luca writes it
+- `src/data/sections.yaml`: whole sections marked `draft: true` (currently the Garden): not built, and gone from the top bar and homepage in production
 - `src/data/*.yaml`: resume (Physics) and resume-jp (Japanese), projects, contact
 - `src/data/layouts/`: Lens of Truth layouts, text included: home, About, CV, Garden and Japanese
 - `.lens/`: Lens of Truth adapter (config, block types, renderer, its own `CLAUDE.md`)

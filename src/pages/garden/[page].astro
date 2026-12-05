@@ -1,11 +1,13 @@
 ---
-// Garden pages written in Markdown (src/content/pages/: currently). Drafts are only built in development.
+// Garden pages written in Markdown (src/content/pages/: currently). Drafts are only built in development,
+// and none are built while the whole Garden is a draft (src/data/sections.yaml).
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { publishedPages, wipState } from "../../lib/site";
+import { publishedPages, wipState, sectionHidden } from "../../lib/site";
 import WorkInProgress from "../../components/WorkInProgress.astro";
 
 export async function getStaticPaths() {
+  if (sectionHidden("/garden/")) return [];
   return (await publishedPages()).map((entry) => ({ params: { page: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;

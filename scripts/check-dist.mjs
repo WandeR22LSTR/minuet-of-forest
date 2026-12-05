@@ -3,7 +3,7 @@
 // medallion never on resume/CV. Run after `npm run build`.
 import { readFile, access } from "node:fs/promises";
 import { join } from "node:path";
-import { walk, draftFiles, routeOf } from "./lib.mjs";
+import { walk, draftFiles, routeOf, draftSections } from "./lib.mjs";
 import { SITE, BASE, NOCTURNE_URL } from "../site.config.mjs";
 
 const prefix = BASE.replace(/\/$/, "");
@@ -18,6 +18,13 @@ for (const f of files.filter((f) => /\.(html|css|js|xml|txt)$/.test(f))) {
 }
 for (const d of await draftFiles()) {
   if (await exists(join("dist", routeOf(d), "index.html"))) errors.push(`draft built: ${routeOf(d)}`);
+}
+
+for (const name of await draftSections()) {
+  if (await exists(join("dist", name))) errors.push(`draft section built: /${name}/`);
+  for (const f of html) {
+    if ((await readFile(f, "utf8")).includes(`href="${prefix}/${name}/`)) errors.push(`${f}: links to draft section /${name}/`);
+  }
 }
 
 let links = 0;

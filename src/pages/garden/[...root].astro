@@ -1,0 +1,16 @@
+---
+// The Garden landing page, /garden/. A Lens of Truth page: its content and arrangement live in
+// src/data/layouts/garden.layout.json (see .lens/CLAUDE.md). A rest route rather than index.astro,
+// so the page isn't built at all while the Garden is a draft (src/data/sections.yaml).
+import Base from "../../layouts/Base.astro";
+import LensPage from "../../../.lens/LensPage.astro";
+import layout from "../../data/layouts/garden.layout.json";
+import { copy, sectionDraft, sectionHidden } from "../../lib/site";
+
+export function getStaticPaths() {
+  return sectionHidden("/garden/") ? [] : [{ params: { root: undefined } }];
+}
+---
+<Base title="Garden" description={copy.garden.description} draft={sectionDraft("/garden/")}>
+  <LensPage layout={layout} />
+</Base>

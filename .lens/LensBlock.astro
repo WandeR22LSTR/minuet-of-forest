@@ -8,7 +8,7 @@ import { renderMarkdown, withBase } from './markdown';
 import config from './lens.config.json';
 import Logo from '../src/components/Logo.astro';
 import WorkInProgress from '../src/components/WorkInProgress.astro';
-import { isPublished, currentlySnippet, clean, japanesePages, copy } from '../src/lib/site';
+import { isPublished, currentlySnippet, clean, japanesePages, copy, sectionHidden } from '../src/lib/site';
 import { parse } from 'yaml';
 import contactRaw from '../src/data/contact.yaml?raw';
 import { GITHUB_URL } from '../site.config.mjs';
@@ -51,6 +51,9 @@ const ratio = (r?: string) => (r && r !== 'auto' ? r : 'auto');
 
 // A card links only once its page is published; until then it shows its note instead.
 const linked = block.type === 'card' && !!p.href && (await isPublished(p.href));
+// A card to a section that is a draft (src/data/sections.yaml) isn't on the page at all:
+// nothing in the build, and a note in Lens with Drafts off so it can still be selected.
+const cardHidden = block.type === 'card' && typeof p.href === 'string' && p.href.startsWith('/') && sectionHidden(p.href);
 // A button to a draft page (Research, say) waits until the page is published:
 // nothing in the build, and a note in dev so Lens can still select it.
 const buttonLive = block.type !== 'button' || !p.href || (await isPublished(p.href));
@@ -63,7 +66,7 @@ const listed = block.type === 'page-list' ? await japanesePages() : [];
 // The "in progress" block shows while its status is wip; switched to live, it renders nothing in
 // the build (and a note in dev so Lens can still select it).
 const wipLive = block.type === 'wip' && p.status === 'live';
-const empty = !dev && ((block.type === 'currently' && !now) || !buttonLive || (block.type === 'page-list' && listed.length === 0) || wipLive);
+const empty = !dev && ((block.type === 'currently' && !now) || !buttonLive || (block.type === 'page-list' && listed.length === 0) || wipLive || cardHidden);
 // A description that is still a bare [placeholder] isn't listed under its page.
 const described = (d?: string) => d && !/^\[[^\]]*\]$/.test(d.trim()) ? d : undefined;
 ---
@@ -108,7 +111,10 @@ const described = (d?: string) => d && !/^\[[^\]]*\]$/.test(d.trim()) ? d : unde
     </div>
   )}
   {block.type === 'logo' && <Logo variant="bare" size={p.size ?? 96} />}
-  {block.type === 'card' && (
+  {block.type === 'card' && cardHidden && (
+    <div class="lens-empty">Card "{p.title}": hidden while its section is a draft</div>
+  )}
+  {block.type === 'card' && !cardHidden && (
     <div class={p.style === 'plain' ? 'card-plain' : 'card'}>
       <h2>{linked ? <a href={site(p.href)}>{p.title}</a> : p.title}</h2>
       {p.text && <div set:html={renderMarkdown(p.text, base)} />}

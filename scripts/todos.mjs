@@ -28,6 +28,12 @@ const drafts = await draftFiles();
 console.log(`\n${count} TODO(Luca) item(s).\n\nDraft pages (excluded from the build):`);
 for (const d of drafts) console.log(`  ${routeOf(d)}  (${d})`);
 
+// Whole sections that are drafts (src/data/sections.yaml), read without the yaml package.
+const sectionsYaml = await readFile("src/data/sections.yaml", "utf8").catch(() => "");
+const draftSecs = [...sectionsYaml.matchAll(/^(\w[\w-]*):\s*\n\s+draft:\s*true\s*$/gm)].map((m) => m[1]);
+console.log("\nDraft sections (left out of the build):");
+for (const n of draftSecs) console.log(`  /${n}/  (src/data/sections.yaml)`);
+
 // Work in progress: Markdown pages with `status: wip`, and Lens "in progress" blocks still on wip.
 console.log("\nIn progress (live, showing the in-progress block):");
 for (const f of files.filter((f) => /\.mdx?$/.test(f))) {

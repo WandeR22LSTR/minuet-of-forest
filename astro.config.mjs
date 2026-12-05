@@ -3,6 +3,7 @@ import starlight from "@astrojs/starlight";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { readdirSync, readFileSync } from "node:fs";
+import { parse } from "yaml";
 import { SITE, BASE } from "./site.config.mjs";
 
 const asset = (p) => `${BASE.replace(/\/$/, "")}${p}`;
@@ -18,6 +19,8 @@ const hasPublished = (dir, match = /\.mdx?$/) => {
     return false;
   }
 };
+// Whole sections with `draft: true` in src/data/sections.yaml are left out of production (and Lens with Drafts off).
+const sectionHidden = (name) => !DEV && !!parse(readFileSync("src/data/sections.yaml", "utf8"))?.[name]?.draft;
 const hasLog = hasPublished("src/content/capstone-log", /^\d.*\.md$/);
 
 // One sidebar group per documented project (Nocturne's docs stay on Nocturne).
@@ -39,7 +42,10 @@ export default defineConfig({
     "/projects/": asset("/docs/"),
     "/contact/": asset("/about/"),
     // Currently is a draft until Luca publishes it: until then, the Garden page.
-    "/currently/": asset(hasPublished("src/content/pages", /^currently\.md$/) ? "/garden/currently/" : "/garden/"),
+    // While the whole Garden is a draft, the old address isn't forwarded at all.
+    ...(sectionHidden("garden") ? {} : {
+      "/currently/": asset(hasPublished("src/content/pages", /^currently\.md$/) ? "/garden/currently/" : "/garden/"),
+    }),
   },
   // LaTeX: $inline$ and $$display$$ maths, rendered to HTML at build time.
   markdown: { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] },

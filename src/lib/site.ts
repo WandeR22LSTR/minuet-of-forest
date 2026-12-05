@@ -3,6 +3,7 @@ import { parse } from "yaml";
 import copyRaw from "../data/copy.yaml?raw";
 import resumeRaw from "../data/resume.yaml?raw";
 import resumeJpRaw from "../data/resume-jp.yaml?raw";
+import sectionsRaw from "../data/sections.yaml?raw";
 
 /** Site copy (src/data/copy.yaml). Placeholders in [brackets] until Luca writes them. */
 export const copy = parse(copyRaw);
@@ -50,6 +51,18 @@ export async function researchPublished() {
   return (await getCollection("docs", ({ id, data }) => id === "research" && (SHOW_DRAFTS || !data.draft))).length > 0;
 }
 
+/** Sections marked `draft: true` in src/data/sections.yaml. */
+const sections = (parse(sectionsRaw) ?? {}) as Record<string, { draft?: boolean } | null>;
+/** Whether the section a site path belongs to (/garden/, /garden/currently/) is a draft. */
+export function sectionDraft(path: string) {
+  const name = path.split("/")[1] ?? "";
+  return !!sections[name]?.draft;
+}
+/** Whether a site path is in a draft section that this build hides (production, or Lens with Drafts off). */
+export function sectionHidden(path: string) {
+  return !SHOW_DRAFTS && sectionDraft(path);
+}
+
 /** Main navigation: the site's five sections. */
 const NAV = [
   { href: "/docs/", label: "Docs" },
@@ -74,11 +87,12 @@ async function liveEntries() {
 
 /** Main navigation. */
 export async function navItems() {
-  return NAV;
+  return NAV.filter((i) => !sectionHidden(i.href));
 }
 
 /** Whether a site path can be linked: false for a page whose entry is still a draft in production. */
 export async function isPublished(href: string) {
+  if (sectionHidden(href)) return false;
   const entry = GATED.find((i) => i.href === href)?.entry;
   return !entry || (await liveEntries()).has(entry);
 }

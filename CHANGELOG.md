@@ -3,6 +3,12 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.5 (2026-12-04)
+- **Whole sections can be drafts.** `src/data/sections.yaml` (in Lens under **Data files**, as "Sections (drafts)") marks a section `draft: true`. A draft section is left out of the public site entirely: its pages aren't built, and it leaves the top bar and the homepage band. It still shows in `npm run dev`, and in Lens with the Drafts switch on.
+- **The Garden is a draft** for now: `/garden/` and `/garden/currently/` are gone from the public site, and so is the `/currently/` forward.
+- Homepage band: Docs, CV, Japanese and About in two rows of two; the Garden card sits last, full width, for when it returns.
+- Checks: `npm run check` fails if a draft section is built or linked; `npm run a11y` skips draft sections.
+
 ## 0.9.4 (2026-12-04)
 - **In-progress pages instead of missing ones.** Unfinished areas are now live and linked, each showing a calm "In progress" card (`src/components/WorkInProgress.astro`) in place of a 404 or nothing:
   - `/research/` (with Code and notebooks, and Capstone), the four Japanese pages, and each project's docs Overview (Temple of Time, Prelude of Light, Saria's Song, Ice Cavern, Minuet of Forest).

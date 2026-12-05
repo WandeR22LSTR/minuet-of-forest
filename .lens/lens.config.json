@@ -53,6 +53,11 @@
   ],
   "data": [
     {
+      "name": "Sections (drafts)",
+      "file": "src/data/sections.yaml",
+      "route": "/"
+    },
+    {
       "name": "Site text",
       "file": "src/data/copy.yaml",
       "route": "/"

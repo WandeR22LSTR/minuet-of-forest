@@ -31,3 +31,10 @@ export function routeOf(file) {
     .replace(/^src\/content\/japanese\//, "/japanese/")
     .replace(/(\/index)?\.mdx?$/, "/");
 }
+
+/** Names of whole sections with `draft: true` in src/data/sections.yaml (left out of production). */
+export async function draftSections() {
+  const { parse } = await import("yaml");
+  const data = parse(await readFile("src/data/sections.yaml", "utf8")) ?? {};
+  return Object.keys(data).filter((k) => data[k]?.draft);
+}

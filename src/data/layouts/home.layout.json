@@ -12,22 +12,6 @@
       },
       "blocks": [
         {
-          "id": "logo",
-          "type": "logo",
-          "props": {
-            "size": 96
-          },
-          "layout": {
-            "col": 1,
-            "span": 2,
-            "at": {
-              "sm": {
-                "span": 3
-              }
-            }
-          }
-        },
-        {
           "id": "intro-text",
           "type": "group",
           "props": {
@@ -35,14 +19,8 @@
             "surface": "base"
           },
           "layout": {
-            "col": 3,
-            "span": 10,
-            "at": {
-              "sm": {
-                "col": 4,
-                "span": 9
-              }
-            }
+            "col": 1,
+            "span": 12
           },
           "children": [
             {
@@ -79,20 +57,6 @@
                     "span": 12
                   }
                 }
-              }
-            },
-            {
-              "id": "research-button",
-              "type": "button",
-              "props": {
-                "label": "Research",
-                "href": "/research/",
-                "variant": "secondary",
-                "align": "center"
-              },
-              "layout": {
-                "col": 1,
-                "span": 12
               }
             }
           ]
@@ -163,7 +127,7 @@
           "type": "card",
           "props": {
             "title": "Japanese",
-            "text": "[one line about the Japanese section]",
+            "text": "Japanese coursework portfolio, personal writing about my language learning methods and progress, and some studying resources I recommend.",
             "href": "/japanese/",
             "pending": "",
             "style": "plain"

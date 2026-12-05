@@ -78,7 +78,7 @@ const described = (d?: string) => d && !/^\[[^\]]*\]$/.test(d.trim()) ? d : unde
 >
   {block.type === 'heading' && <Heading style={`text-align:${p.align ?? 'start'}`}>{p.text}</Heading>}
   {block.type === 'text' && (
-    <div class="lens-prose" style={`max-width:var(--measure-${p.maxWidth ?? 'prose'});text-align:${p.align ?? 'start'}`} set:html={renderMarkdown(p.markdown ?? '', base)} />
+    <div class="lens-prose" style={`max-width:var(--measure-${p.maxWidth ?? 'prose'});text-align:${p.align ?? 'start'};margin-inline:${p.align === 'center' ? 'auto' : p.align === 'end' ? 'auto 0' : '0 auto'}`} set:html={renderMarkdown(p.markdown ?? '', base)} />
   )}
   {block.type === 'image' && (p.src ? (
     <img

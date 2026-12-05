@@ -2,7 +2,7 @@
   "name": "minuet-of-forest",
   "private": true,
   "type": "module",
-  "version": "0.9.5",
+  "version": "0.9.6",
   "engines": {
     "node": ">=22"
   },

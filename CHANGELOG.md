@@ -3,6 +3,12 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.6 (2026-12-05)
+- Homepage: no logo beside the name (the header already has it); the name and line beneath it are centred.
+- Homepage: the Research button is gone; research is reached from Docs.
+- Homepage Japanese card: its line is written.
+- Lens text blocks: a centred block narrower than its columns now sits in the middle.
+
 ## 0.9.5 (2026-12-04)
 - **Whole sections can be drafts.** `src/data/sections.yaml` (in Lens under **Data files**, as "Sections (drafts)") marks a section `draft: true`. A draft section is left out of the public site entirely: its pages aren't built, and it leaves the top bar and the homepage band. It still shows in `npm run dev`, and in Lens with the Drafts switch on.
 - **The Garden is a draft** for now: `/garden/` and `/garden/currently/` are gone from the public site, and so is the `/currently/` forward.

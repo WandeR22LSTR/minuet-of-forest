@@ -25,19 +25,6 @@
           }
         },
         {
-          "id": "about-blurb",
-          "type": "text",
-          "props": {
-            "markdown": "[about this portfolio]",
-            "maxWidth": "prose",
-            "align": "start"
-          },
-          "layout": {
-            "col": 1,
-            "span": 12
-          }
-        },
-        {
           "id": "about-purpose",
           "type": "text",
           "props": {

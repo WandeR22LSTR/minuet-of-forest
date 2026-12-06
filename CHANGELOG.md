@@ -3,6 +3,9 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.8 (2026-12-06)
+- About: the placeholder line above the statement of purpose is gone.
+
 ## 0.9.7 (2026-12-06)
 - About: the statement of purpose is written.
 

@@ -41,7 +41,7 @@
           "id": "about-purpose",
           "type": "text",
           "props": {
-            "markdown": "[statement of purpose of the site]",
+            "markdown": "Minuet of Forest is a place for me to compile documentation for my projects, language learning resources, and eventually various media related personal writing pieces. It also serves as a portfolio for my undergraduate research in multi messenger Astronomy, and hosts my updated resumes for both Physics and Japanese.",
             "maxWidth": "prose",
             "align": "start"
           },

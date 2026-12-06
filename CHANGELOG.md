@@ -3,6 +3,9 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.7 (2026-12-06)
+- About: the statement of purpose is written.
+
 ## 0.9.6 (2026-12-05)
 - Homepage: no logo beside the name (the header already has it); the name and line beneath it are centred.
 - Homepage: the Research button is gone; research is reached from Docs.

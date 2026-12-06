@@ -83,6 +83,10 @@ export default defineConfig({
         // A project's group appears once it has a published page.
         ...PROJECTS.filter(([, dir]) => hasPublished(`src/content/docs/docs/${dir}`))
           .map(([label, dir]) => ({ label, collapsed: true, items: [{ autogenerate: { directory: `docs/${dir}` } }] })),
+        // Smaller projects: one page each, in one group.
+        ...(hasPublished("src/content/docs/docs/more")
+          ? [{ label: "More projects", collapsed: true, items: [{ autogenerate: { directory: "docs/more" } }] }]
+          : []),
       ],
     }),
   ],

@@ -3,6 +3,10 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.9 (2026-12-06)
+- Docs: a "More projects" group with one page each for Bottom of the Well, Bunny Hood, Lens of Truth, Song of Time and Nocturne of Shadow.
+- Docs pages written with Claude Code during development (`devText: true`) show a small note saying so.
+
 ## 0.9.8 (2026-12-06)
 - About: the placeholder line above the statement of purpose is gone.
 

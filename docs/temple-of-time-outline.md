@@ -1,6 +1,6 @@
 # Temple of Time write-up outline
 
-Docs style: sidebar, short numbered pages, one idea per page. Stubs live in `src/content/docs/docs/temple-of-time/`, all `draft: true`. Luca writes the prose.
+Docs style: sidebar, short numbered pages, one idea per page. The pages live in `src/content/docs/docs/temple-of-time/`, written with Claude Code from the Temple of Time repo (`devText: true`, Luca, 2026-12-06).
 
 1. **Overview**: what it is, why I built it, the shape of the system (one diagram).
 2. **Hardware**: Pi 4, storage, case, power. What I would do differently.

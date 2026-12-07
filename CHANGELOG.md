@@ -4,7 +4,8 @@ The version is in `package.json` and shows in the site footer next to the medall
 Bump it with every release and add an entry here.
 
 ## 0.9.9 (2026-12-06)
-- Docs: a "More projects" group with one page each for Bottom of the Well, Bunny Hood, Lens of Truth, Song of Time and Nocturne of Shadow.
+- **Project docs**, written with Claude Code from each project's repo with identifiers left out: Temple of Time (eleven pages and a changelog), Prelude of Light (overview, Discord bot, dashboard, how it's built), Ice Cavern (five pages and a changelog) and Minuet of Forest (six pages and a changelog).
+- Docs: a "More projects" group with one page each for Saria's Song, Bottom of the Well, Bunny Hood, Lens of Truth, Song of Time and Nocturne of Shadow. Saria's Song's own section is gone.
 - Docs pages written with Claude Code during development (`devText: true`) show a small note saying so.
 
 ## 0.9.8 (2026-12-06)

@@ -32,13 +32,12 @@ The top bar is the main way around the site: **Docs · CV · Garden · Japanese 
 Old addresses forward: `/projects/` to `/docs/`, `/contact/` to `/about/`, `/currently/` to `/garden/currently/` (to `/garden/` while Currently is a draft).
 
 ## Projects documented here
-Every personal project except Nocturne of Shadow, whose docs stay on Nocturne itself: they would include sensitive material, and this repo is public.
+Full sections for the bigger projects; one page each, under "More projects" (`/docs/more/`), for the smaller ones: Saria's Song, Bottom of the Well, Bunny Hood, Lens of Truth, Song of Time and Nocturne of Shadow (a general page only; its real docs stay on Nocturne).
 
 | Project | Docs section |
 |---|---|
 | Temple of Time | `/docs/temple-of-time/` (outline already drafted) |
 | Prelude of Light | `/docs/prelude-of-light/` |
-| Saria's Song | `/docs/sarias-song/` |
 | Ice Cavern | `/docs/ice-cavern/` |
 | Minuet of Forest | `/docs/minuet-of-forest/` (also serves as "about this site") |
 

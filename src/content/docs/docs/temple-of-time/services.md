@@ -1,22 +1,27 @@
 ---
 title: "5. Services"
-description: "Temple of Time: services."
-draft: true
+description: "Temple of Time: what runs on the server and why."
+devText: true
 sidebar:
   order: 5
 ---
 
-<!-- Outline only. Luca writes the prose. Keep identifiers out (docs/temple-of-time-summary.md, "Never publish"). -->
-
-TODO(Luca): write this page.
-
 ## What
 
-- What runs and why
-- Table: name, job, why I chose it
+The services on the Pi, each in its own Docker container.
 
-## Why
+| Service | Job | Why this one |
+|---|---|---|
+| Syncthing | Keeps folders in sync between devices, peer to peer | No cloud in the middle; also feeds the one-way copy of my notes |
+| Uptime Kuma | Checks that services and devices answer, and alerts when one doesn't | Simple, self-hosted, and its alerts can go to a webhook |
+| Smokeping | Records network latency over time | Shows whether a slow evening is the network or something else |
+| Actual | Budgeting | Self-hosted, so my finances stay on my own hardware |
+| Portainer | A web view of the containers | Quick checks and logs without a terminal |
+| Watchtower | Updates the containers' images automatically, once a week | Security fixes arrive without me remembering to pull them |
+| Prelude of Light | My Discord bot and dashboard | See [Prelude of Light](../../prelude-of-light/overview/) |
 
-## How it works
+A few more containers support other projects, such as a mail bridge for a separate email tool.
 
-## What went wrong
+## Why containers
+
+Each service carries its own dependencies, updates without touching the others, and can be rebuilt from a single file if something goes wrong.

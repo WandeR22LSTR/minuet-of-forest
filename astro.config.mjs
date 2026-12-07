@@ -27,7 +27,6 @@ const hasLog = hasPublished("src/content/capstone-log", /^\d.*\.md$/);
 const PROJECTS = [
   ["Temple of Time", "temple-of-time"],
   ["Prelude of Light", "prelude-of-light"],
-  ["Saria's Song", "sarias-song"],
   ["Ice Cavern", "ice-cavern"],
   ["Minuet of Forest", "minuet-of-forest"],
 ];

@@ -1,33 +1,32 @@
 ---
 title: "1. Overview"
-description: "Temple of Time: overview."
-draft: false
-# In progress: the page is live and linked, showing the "in progress" block. Its body stays
-# hidden while content is hide; set show to put it under the block. status: live removes the block.
-status: wip
-wip:
-  blurb: "Docs coming as each project's write-up is ready."
-  # links:
-  #   - label: "..."
-  #     href: /resume.pdf
-  # eta: only if you have a date
-  content: hide
+description: "Temple of Time: my Raspberry Pi home server, and everything I built on top of it."
+devText: true
 sidebar:
   order: 1
 ---
 
-<!-- Outline only. Luca writes the prose. Keep identifiers out (docs/temple-of-time-summary.md, "Never publish"). -->
+Temple of Time is my home server: a Raspberry Pi 4 that runs a handful of self-hosted services and the software I wrote for it. It started from one goal, waking my gaming PC and streaming games from it from anywhere, and grew from there.
 
-TODO(Luca): write this page.
+## What it does
 
-## What
+- **Reaches home securely from anywhere.** A private mesh network connects my devices without opening any ports on the home router.
+- **Wakes and sleeps the gaming PC remotely**, from Discord or a dashboard, and refuses to put it to sleep while it's busy.
+- **Runs self-hosted services** in Docker: file sync, uptime and latency monitoring, a budgeting app, container management and automatic updates.
+- **Watches itself.** Alerts reach Discord, a weekly checkup records the server's health, and a report every two weeks looks at the trends ([Song of Time](../../more/song-of-time/)).
+- **Mirrors my notes.** A one-way, text-only copy of my Obsidian vault goes to a private repository ([Bottom of the Well](../../more/bottom-of-the-well/)).
 
-- What it is
-- Why I built it
-- The shape of the system (one diagram)
+## The shape of it
 
-## Why
+| Layer | What |
+|---|---|
+| Hardware | A Raspberry Pi 4 with 2 GB of RAM and an SSD, running Raspberry Pi OS |
+| Network | A Tailscale mesh network, with the Pi as the bridge into the home network |
+| Services | Syncthing, Uptime Kuma, Smokeping, Actual, Portainer and Watchtower, each in its own container |
+| My software | [Prelude of Light](../../prelude-of-light/overview/) (a Discord bot and a dashboard), the vault mirror, and host scripts for checkups and heartbeats |
 
-## How it works
+Everything custom lives in one git repository, is written in Python or shell, is covered by tests, and is deployed by pulling and rebuilding on the Pi.
 
-## What went wrong
+## The cast
+
+Every device is named after a temple from *Ocarina of Time*. The Pi is the Temple of Time, the Windows gaming PC is the Spirit Temple, the MacBook is the Shadow Temple and the phone is the Forest Temple. The Switch and Steam Deck (Fire and Water) aren't on the network yet.

@@ -1,37 +1,26 @@
 ---
 title: "Overview"
-description: "[Ice Cavern: overview]"
-draft: false
-# In progress: the page is live and linked, showing the "in progress" block. Its body stays
-# hidden while content is hide; set show to put it under the block. status: live removes the block.
-status: wip
-wip:
-  blurb: "Docs coming as each project's write-up is ready."
-  # links:
-  #   - label: "..."
-  #     href: /resume.pdf
-  # eta: only if you have a date
-  content: hide
+description: "Ice Cavern: the private hub for my Ocarina of Time-themed projects."
+devText: true
 sidebar:
   order: 1
 ---
 
-<!-- Structure only. Luca writes the prose. The status, version, timeline and links at the top will come from the project registry once its format is settled with the Ice Cavern session. -->
+Ice Cavern is the hub for my *Ocarina of Time*-themed projects. It opens on a sealed title screen; past it is a menu with my study queue (Serenade of Water), a door into each project, the changelog and options. Behind the scenes it also holds what the projects share: the design tokens and themes, the project registry and the handoffs between sessions.
 
-TODO(Luca): what Ice Cavern is, in a paragraph.
+It's private, served only on my own mesh network from the home server ([Temple of Time](../../temple-of-time/overview/)).
 
-## At a glance
+## What it does
 
-TODO(Luca): status, current version, started, milestones, links. (Will be filled from the project registry.)
+- **Plays like a game.** Press Start, the Blue Fire lights, the red ice melts off the water medallion and the cavern opens. Arrow keys or a gamepad move a cursor through the menus; a mouse, Tab and touch work everywhere too.
+- **A door for every project**, with its logo, a short description, its status and, where there is one, a direct link.
+- **[Serenade of Water](../serenade-of-water/)**, my study queue: what's due, in due-date order, saved straight to GitHub from the browser and kept up to date by scheduled Claude runs.
+- **[Shared design](../shared-design/)**: one set of design tokens and colour themes that the other projects copy in, so they look related without depending on each other.
 
-## Why I built it
+## Pages
 
-TODO(Luca)
-
-## How it works
-
-TODO(Luca)
-
-## What went wrong
-
-TODO(Luca)
+- [Getting around](../getting-around/): the title screen, the menus and the controls.
+- [Serenade of Water](../serenade-of-water/): the study queue and how it stays current.
+- [Shared design](../shared-design/): tokens, themes, the registry and logos.
+- [How it's built](../how-its-built/): the stack, checks and deploys.
+- [Changelog](../changelog/).

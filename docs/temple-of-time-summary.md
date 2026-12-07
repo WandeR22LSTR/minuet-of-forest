@@ -1,6 +1,6 @@
 # Temple of Time: public-safe summary
 
-**Status: awaiting Luca's approval. Do not use for any public page until approved.**
+**Status: approved by Luca on 2026-12-06; the public pages are in `src/content/docs/docs/temple-of-time/`. The "Never publish" list still applies.**
 
 Temple of Time is a Raspberry Pi 4 home server that Luca runs and extended with his own software. It started from a simple goal: wake and game-stream from his gaming PC from anywhere. It grew into:
 - A private mesh network (Tailscale) so devices reach each other securely without opening ports on the home router.

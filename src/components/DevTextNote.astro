@@ -1,0 +1,16 @@
+---
+// Small note on project docs written during development with Claude Code (`devText: true`).
+import { copy, isTodo } from "../lib/site";
+const note = copy.devtext?.note;
+---
+{note && !isTodo(note) && <p class="devtext not-content">{note}</p>}
+
+<style>
+  .devtext {
+    margin: 0 0 1.25rem;
+    padding: 0.35rem 0.75rem;
+    border-inline-start: 3px solid var(--sage);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>

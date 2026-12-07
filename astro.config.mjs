@@ -27,7 +27,6 @@ const hasLog = hasPublished("src/content/capstone-log", /^\d.*\.md$/);
 const PROJECTS = [
   ["Temple of Time", "temple-of-time"],
   ["Prelude of Light", "prelude-of-light"],
-  ["Saria's Song", "sarias-song"],
   ["Ice Cavern", "ice-cavern"],
   ["Minuet of Forest", "minuet-of-forest"],
 ];
@@ -83,6 +82,10 @@ export default defineConfig({
         // A project's group appears once it has a published page.
         ...PROJECTS.filter(([, dir]) => hasPublished(`src/content/docs/docs/${dir}`))
           .map(([label, dir]) => ({ label, collapsed: true, items: [{ autogenerate: { directory: `docs/${dir}` } }] })),
+        // Smaller projects: one page each, in one group.
+        ...(hasPublished("src/content/docs/docs/more")
+          ? [{ label: "More projects", collapsed: true, items: [{ autogenerate: { directory: "docs/more" } }] }]
+          : []),
       ],
     }),
   ],

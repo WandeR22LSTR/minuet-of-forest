@@ -20,8 +20,12 @@ const wipFields = {
     .optional(),
 };
 
+// Project docs written during development with Claude Code (not by Luca) carry `devText: true`,
+// which puts a small note at the top of the page (copy.yaml `devtext.note`).
+const devText = { devText: z.boolean().default(false) };
+
 export const collections = {
-  docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: z.object(wipFields) }) }),
+  docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: z.object({ ...wipFields, ...devText }) }) }),
   pages: defineCollection({
     loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
     schema: z.object({

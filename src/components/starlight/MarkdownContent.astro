@@ -1,9 +1,10 @@
 ---
 // Docs and research pages: the "in progress" block on a page with `status: wip`, and its body
 // only while `wip.content` is `show` (src/content.config.ts). Its table of contents is dropped
-// with the body in src/routeData.ts.
+// with the body in src/routeData.ts. Pages with `devText: true` get the small Claude Code note.
 import Default from "@astrojs/starlight/components/MarkdownContent.astro";
 import WorkInProgress from "../WorkInProgress.astro";
+import DevTextNote from "../DevTextNote.astro";
 import { wipState } from "../../lib/site";
 
 const data = Astro.locals.starlightRoute.entry.data;
@@ -11,5 +12,6 @@ const { wip, showBody } = wipState(data);
 ---
 <Default>
   {wip && <WorkInProgress blurb={data.wip?.blurb} links={data.wip?.links} eta={data.wip?.eta} />}
+  {showBody && data.devText && <DevTextNote />}
   {showBody && <slot />}
 </Default>

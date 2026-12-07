@@ -21,6 +21,9 @@ capstone_log:
 # The "in progress" block on unfinished pages and sections (status: wip). Its label; Luca's to change.
 wip:
   label: "In progress"
+# The small note on project docs written during development with Claude Code (`devText: true`).
+devtext:
+  note: "Development notes, written with Claude Code while building the project."
 not_found:
   title: "[404 title]"
   text: "[404 message]"

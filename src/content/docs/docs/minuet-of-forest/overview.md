@@ -1,37 +1,26 @@
 ---
 title: "Overview"
-description: "[Minuet of Forest: overview]"
-draft: false
-# In progress: the page is live and linked, showing the "in progress" block. Its body stays
-# hidden while content is hide; set show to put it under the block. status: live removes the block.
-status: wip
-wip:
-  blurb: "Docs coming as each project's write-up is ready."
-  # links:
-  #   - label: "..."
-  #     href: /resume.pdf
-  # eta: only if you have a date
-  content: hide
+description: "Minuet of Forest: how this site is built."
+devText: true
 sidebar:
   order: 1
 ---
 
-<!-- Structure only. Luca writes the prose. The status, version, timeline and links at the top will come from the project registry once its format is settled with the Ice Cavern session. -->
+Minuet of Forest is this site: my public portfolio and docs, named after the song that warps Link to the Sacred Forest Meadow. It's a static site with no trackers and no third-party scripts, hosted for free on GitHub Pages, and every page can be edited visually in [Lens of Truth](../../more/lens-of-truth/).
 
-TODO(Luca): what Minuet of Forest is, in a paragraph. This section also serves as "about this site" (there is no separate About page).
+## What it does
 
-## At a glance
+- **Five sections**: Docs (project docs and research), CV, Japanese, About, and a Garden of notes that is still being built.
+- **Two resumes**, Physics and Japanese, as web pages and as one-page PDFs generated from the same data at build time.
+- **Edits without code.** Layout pages, Markdown pages and data files are all editable in Lens of Truth, which also switches drafts on and off.
+- **Shows unfinished work honestly.** Pages that are linked but not ready show an "In progress" card instead of a missing page or placeholder text.
+- **Draws the family's logos.** A shared logo engine here generates the medallion logos for this site and my other projects.
 
-TODO(Luca): status, current version, started, milestones, links. (Will be filled from the project registry.)
+## Pages
 
-## Why I built it
-
-TODO(Luca)
-
-## How it works
-
-TODO(Luca)
-
-## What went wrong
-
-TODO(Luca)
+- [Sections and content](../sections-and-content/): what lives where, drafts and in-progress pages.
+- [Editing with Lens of Truth](../editing-with-lens/): how the site is set up for visual editing.
+- [Privacy and principles](../privacy-and-principles/): what the site never does, and how that's checked.
+- [Build and checks](../build-and-checks/): the stack, the PDFs, CI and deploys.
+- [Logo engine](../logo-engine/): the medallion logos for the whole project family.
+- [Changelog](../changelog/).

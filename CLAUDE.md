@@ -7,10 +7,10 @@ This project uses Lens of Truth; see `.lens/CLAUDE.md`.
 ## Hard rules
 - Never put private information in this repo: no IP addresses, tailnet or host names, MAC addresses, SSH aliases, usernames of machines, schedules, tokens, webhooks, Discord IDs, home address, phone number. `npm run scan` checks for these.
 - Never invent content. Resume bullets, dates, research claims, publications, grades, affiliations and links come from Luca. Use `TODO(Luca)` placeholders and mark unfinished pages `draft: true`; drafts are excluded from the production build and navigation. An unfinished page that should still be linked gets `status: wip` instead (the In progress card, body hidden; see `.lens/CLAUDE.md`).
-- Luca writes all prose on the site, including the docs write-up. You build structure, outlines and layout only; any text a visitor reads goes in as a `[placeholder]` (in `src/data/copy.yaml` where possible).
+- Luca writes all prose on the site. You build structure, outlines and layout only; any text a visitor reads goes in as a `[placeholder]` (in `src/data/copy.yaml` where possible). One exception (Luca, 2026-12-06): project docs under `/docs/` may be development text written with Claude Code from each project's own repo. Those pages carry `devText: true`, which shows a small note saying so. Read the source repo, never invent, and leave out everything on the never-publish list.
 - No paid services, no analytics or trackers, no third-party scripts, no CDN fonts. Everything is self-hosted and works offline once built.
 - Do not touch GitHub settings or any account. Luca does that; the steps are in `DEPLOY.md`.
-- Nothing from the private sibling site (Nocturne of Shadow) belongs here: no content, no screenshots, no descriptions of what is inside. The one allowed connection is the hidden footer medallion, which points to its login page only, using one config value (`NOCTURNE_URL`).
+- Nothing from the private sibling site (Nocturne of Shadow) belongs here: no content and no screenshots. The one exception is its single docs page (`src/content/docs/docs/more/nocturne-of-shadow.md`), which says in general terms what it is (Luca, 2026-12-06), with no link. The one link is the hidden footer medallion, which points to its login page only, using one config value (`NOCTURNE_URL`).
 
 ## Stack
 Astro (static output) with Starlight for the `/docs/` and `/research/` sections. LaTeX maths via remark-math and KaTeX (self-hosted). Builds on the Mac or in GitHub Actions, never on the Pi. The resume PDF is generated at build time (headless Chromium via Playwright) from the same YAML as the web pages.
@@ -30,7 +30,7 @@ Light, easy on the eyes: warm off-white, sage tints, dark forest green as the ma
 - `src/content/pages/*.md`: Garden pages written in Markdown (currently), at `/garden/<name>/`
 - `src/content/japanese/*.md`: Japanese section pages (coursework, language progress, projects, writing samples), at `/japanese/<name>/`, listed on the `/japanese/` landing page
 - `src/content/docs/research/`: research (GRB fellowship page, capstone overview and milestone pages). `src/content/capstone-log/`: capstone progress log, one file per entry
-- `src/content/docs/docs/<project>/`: project docs (overview, pages, changelog). New projects also go in `PROJECTS` in `astro.config.mjs`
+- `src/content/docs/docs/<project>/`: project docs (overview, pages, changelog). New projects also go in `PROJECTS` in `astro.config.mjs`. Smaller projects get one page each in `src/content/docs/docs/more/` (the "More projects" group)
 - `scripts/`: PDF build, dist checks, accessibility, privacy scan, todo listing; `scripts/logos/`: shared logo engine (`engine.mjs`), medallion plate (`plate.mjs`) and one file per project
 - `logos/`: generated logo sets for Luca's other projects (not part of the site build)
 

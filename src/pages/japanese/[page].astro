@@ -24,3 +24,36 @@ const fmt = (d: Date) => d.toLocaleDateString("en-GB", { year: "numeric", month:
     {showBody && <Content />}
   </article>
 </Base>
+
+<script>
+  // Click-to-play videos (.yt blocks in the page's Markdown). Until the button is pressed the page loads
+  // nothing from YouTube; the block's own link works without JavaScript. Embeds use youtube-nocookie.com.
+  for (const box of document.querySelectorAll<HTMLElement>(".yt[data-yt]")) {
+    const id = box.dataset.yt ?? "";
+    if (!/^[\w-]{11}$/.test(id)) continue;
+    const title = box.dataset.title || "Video";
+    const link = box.querySelector("a");
+    const inner = document.createElement("div");
+    inner.className = "yt-inner";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button";
+    button.textContent = `▶ Play “${title}”`;
+    const note = document.createElement("small");
+    note.className = "muted";
+    note.textContent = "Plays from YouTube. ";
+    if (link) { link.textContent = "Open on YouTube"; note.append(link); }
+    inner.append(button, note);
+    box.replaceChildren(inner);
+    button.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+      frame.title = title;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  }
+</script>

@@ -54,6 +54,8 @@ Two versions, switched with the button at the top of each: **Physics** (`/resume
 
 ### Assignment 6: Japanese section (by early January; `/japanese/`, in the top bar)
 All of it shows here: coursework, language progress, projects and writing samples. Each is its own page under `/japanese/`, so the section can be rearranged as its requirements arrive.
+- [ ] **JPN 401 personal webpage (due Dec 14):** in **Japanese (Markdown) → JPN 401 (Fall 2026)**, the project titles, a line each, and each video's YouTube id (`data-yt`, and in its link). Set `content: show`, then `status: live`. Submit the page's link on Brightspace.
+- [ ] **JPN 302:** fix or keep the two typos (noted at the top of the file), the 私と日本語 piece, then `status: live`.
 - [ ] The landing page: introduction, and the heading over the list of pages (**Pages → japanese**). The list fills itself with every published page.
 - [ ] **Japanese (Markdown) → Coursework**, **Language progress**, **Projects**, **Writing samples**: they start as drafts. Write each, untick **Draft**, and it appears on the landing page. Rename, delete or add pages (**+ New page here**) as needed.
 - [ ] One line about the section on the homepage, and its description (**Data files → Site text**).

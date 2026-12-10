@@ -54,6 +54,16 @@ main { flex: 1; padding-block: 1.5rem 3rem; }
 }
 .button:hover { color: var(--white); background: var(--text); }
 
+/* Click-to-play video (Japanese pages): nothing loads from YouTube until the button is pressed.
+   Markdown: <div class="yt" data-yt="VIDEO_ID" data-title="Title"><a href="https://www.youtube.com/watch?v=VIDEO_ID">Watch on YouTube</a></div> */
+.yt {
+  aspect-ratio: 16 / 9; width: 100%; margin: 1rem 0; border-radius: 8px; overflow: hidden;
+  background: var(--sage); display: grid; place-items: center; text-align: center; gap: 0.5rem;
+}
+.yt-inner { display: grid; justify-items: center; gap: 0.5rem; padding: 1rem; }
+.yt button.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+
 .draft-banner { background: #fff3cd; color: #5c4400; padding: 0.5rem 1rem; border-radius: 6px; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -7,9 +7,11 @@ draft: false
 status: wip
 wip:
   blurb: "This semester's JPN 401 and 450, with earlier semesters to follow."
-  # links:
-  #   - label: "..."
-  #     href: /resume.pdf
+  links:
+    - label: "JPN 401 (Fall 2026)"
+      href: /japanese/jpn-401/
+    - label: "JPN 302"
+      href: /japanese/jpn-302/
   # eta: only if you have a date
   content: hide
 ---

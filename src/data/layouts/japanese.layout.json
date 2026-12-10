@@ -67,7 +67,7 @@
           "id": "ja-pages",
           "type": "page-list",
           "props": {
-            "heading": "[heading for the list of pages]"
+            "heading": "Courses and Projects"
           },
           "layout": {
             "col": 1,

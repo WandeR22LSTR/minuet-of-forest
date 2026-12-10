@@ -28,7 +28,7 @@
           "id": "japanese-wip",
           "type": "wip",
           "props": {
-            "status": "wip",
+            "status": "live",
             "title": "",
             "blurb": "TODO(Luca): one line on what's coming",
             "links": "",

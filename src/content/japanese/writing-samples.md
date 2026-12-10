@@ -1,7 +1,7 @@
 ---
 title: Writing samples
 description: "[description]"
-draft: false
+draft: true
 # In progress: the page is live and linked, showing the "in progress" block. Its body stays
 # hidden while content is hide; set show to put it under the block. status: live removes the block.
 status: wip

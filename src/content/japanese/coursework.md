@@ -16,9 +16,9 @@ wip:
       href: /japanese/jpn-302/
     - label: "JPN 460"
       href: /japanese/jpn-460/
-    - label: "JPN 202"
+    - label: "JPN 202 (Spring 2025)"
       href: /japanese/jpn-202/
-    - label: "JPN 201"
+    - label: "JPN 201 (Fall 2024)"
       href: /japanese/jpn-201/
   # eta: only if you have a date
   content: hide

@@ -4,7 +4,7 @@ The version is in `package.json` and shows in the site footer next to the medall
 Bump it with every release and add an entry here.
 
 ## 0.9.10 (2026-12-10)
-- **Japanese: class pages.** `/japanese/jpn-401/` is the JPN 401 personal webpage (project titles and videos; in progress, body hidden until the video links are in). `/japanese/jpn-302/` brings over the JPN 302 summary webpage from Google Sites: the self-introduction, both projects and the learning resources, in the original wording. JPN 401 shows Project 2 and the final project. JPN 201, 202, 460 and 450 get pages with their project videos too (terms for 201 and 202 inferred from upload dates). Coursework's In progress card links to all of them.
+- **Japanese: class pages.** `/japanese/jpn-401/` is the JPN 401 personal webpage (project titles and videos; in progress, body hidden until the video links are in). `/japanese/jpn-302/` brings over the JPN 302 summary webpage from Google Sites: the self-introduction, both projects and the learning resources, in the original wording. JPN 401 shows its three project videos (吉備津の釜, Project 2, the final project). JPN 201 (Fall 2024), 202 (Spring 2025), 460 and 450 get pages with their project videos too. Coursework's In progress card links to all of them.
 - **Click-to-play videos** on Japanese pages: a `.yt` block shows a play button on the site's own background and loads nothing from YouTube until it's pressed (then a `youtube-nocookie.com` embed). Without JavaScript it's a plain link. Luca's choice, 2026-12-10: the one exception to "nothing from other sites".
 - a11y: also checks `/japanese/jpn-302/` and `/japanese/jpn-401/`.
 

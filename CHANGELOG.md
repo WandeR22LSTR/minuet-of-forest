@@ -3,6 +3,11 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.10 (2026-12-10)
+- **Japanese: class pages.** `/japanese/jpn-401/` is the JPN 401 personal webpage (project titles and videos; in progress, body hidden until the video links are in). `/japanese/jpn-302/` brings over the JPN 302 summary webpage from Google Sites: the self-introduction, both projects and the learning resources, in the original wording. JPN 401 shows its three project videos (吉備津の釜, Project 2, the final project). JPN 201 (Fall 2024), 202 (Spring 2025), 460 and 450 get pages with their project videos too. Coursework's In progress card links to all of them.
+- **Click-to-play videos** on Japanese pages: a `.yt` block shows a play button on the site's own background and loads nothing from YouTube until it's pressed (then a `youtube-nocookie.com` embed). Without JavaScript it's a plain link. Luca's choice, 2026-12-10: the one exception to "nothing from other sites".
+- a11y: also checks `/japanese/jpn-302/` and `/japanese/jpn-401/`.
+
 ## 0.9.9 (2026-12-06)
 - **Project docs**, written with Claude Code from each project's repo with identifiers left out: Temple of Time (eleven pages and a changelog), Prelude of Light (overview, Discord bot, dashboard, how it's built), Ice Cavern (five pages and a changelog) and Minuet of Forest (six pages and a changelog).
 - Docs: a "More projects" group with one page each for Saria's Song, Bottom of the Well, Bunny Hood, Lens of Truth, Song of Time and Nocturne of Shadow. Saria's Song's own section is gone.

@@ -3,6 +3,11 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.11 (2026-12-10)
+- Japanese landing page: the class pages fold into one **Choose a class** menu (highest course number first); Language progress and Projects stay listed below it. The empty In progress card is gone.
+- Coursework page removed (the class menu replaces it). Writing samples is a draft for now.
+- JPN 201, 202, 302 and 401 are live (no In progress card); 450 and 460 stay in progress. Placeholder lines are gone from the class pages, and so is 302's empty 私と日本語 heading.
+
 ## 0.9.10 (2026-12-10)
 - **Japanese: class pages.** `/japanese/jpn-401/` is the JPN 401 personal webpage (project titles and videos; in progress, body hidden until the video links are in). `/japanese/jpn-302/` brings over the JPN 302 summary webpage from Google Sites: the self-introduction, both projects and the learning resources, in the original wording. JPN 401 shows its three project videos (吉備津の釜, Project 2, the final project). JPN 201 (Fall 2024), 202 (Spring 2025), 460 and 450 get pages with their project videos too. Coursework's In progress card links to all of them.
 - **Click-to-play videos** on Japanese pages: a `.yt` block shows a play button on the site's own background and loads nothing from YouTube until it's pressed (then a `youtube-nocookie.com` embed). Without JavaScript it's a plain link. Luca's choice, 2026-12-10: the one exception to "nothing from other sites".

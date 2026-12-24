@@ -29,7 +29,7 @@ Every build runs four checks:
 
 ## CI and deploys
 
-GitHub Actions runs the build and all four checks on every pull request without deploying, so a change is tested before it merges. Merging to the main branch runs them again and deploys to GitHub Pages. Nothing is built on my home server, which doesn't have the memory to spare.
+GitHub Actions runs the build and all four checks on every pull request without deploying, so a change is tested before it merges. Merging to the main branch runs them again and deploys to GitHub Pages. Nothing is built on Luca's home server, which doesn't have the memory to spare.
 
 ## Versioning
 

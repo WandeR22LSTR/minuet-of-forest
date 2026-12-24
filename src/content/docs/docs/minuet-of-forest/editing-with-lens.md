@@ -6,7 +6,7 @@ sidebar:
   order: 3
 ---
 
-[Lens of Truth](../../more/lens-of-truth/) is my desktop app for editing sites visually. This site carries a small `.lens/` folder that tells Lens what it can edit and how.
+[Lens of Truth](../../more/lens-of-truth/) is Luca's desktop app for editing sites visually. This site carries a small `.lens/` folder that tells Lens what it can edit and how.
 
 ## What Lens can edit here
 

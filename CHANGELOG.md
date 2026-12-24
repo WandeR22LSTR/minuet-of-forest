@@ -3,6 +3,12 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.12 (2026-12-23)
+- **Project docs: who wrote what.** The pages no longer speak as Luca. Reasons were checked against each project's own repo and cut where nothing records them; decisions on record as Luca's are credited to Luca. Not yet checked against their repos: Saria's Song and Bunny Hood (voice only).
+- The shared note (`devtext.note` in `copy.yaml`) is reworded, and Privacy and principles describes the split.
+- Corrections: Syncthing isn't a container, Nocturne of Shadow's password gate isn't in use, the click-to-play videos are listed as an exception, and a line saying nothing on the home server is reachable from the internet is gone.
+- Changelog pages brought up to date for Temple of Time (2.1.11), Ice Cavern (0.2.8) and this site.
+
 ## 0.9.11 (2026-12-10)
 - Japanese landing page: the class pages fold into one **Choose a class** menu (highest course number first); Language progress and Projects stay listed below it. The empty In progress card is gone.
 - Coursework page removed (the class menu replaces it). Writing samples is a draft for now.

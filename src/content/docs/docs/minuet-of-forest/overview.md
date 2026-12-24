@@ -6,7 +6,7 @@ sidebar:
   order: 1
 ---
 
-Minuet of Forest is this site: my public portfolio and docs, named after the song that warps Link to the Sacred Forest Meadow. It's a static site with no trackers and no third-party scripts, hosted for free on GitHub Pages, and every page can be edited visually in [Lens of Truth](../../more/lens-of-truth/).
+Minuet of Forest is this site: Luca's public portfolio and docs, named after the song that warps Link to the Sacred Forest Meadow. It's a static site with no trackers and no third-party scripts, hosted for free on GitHub Pages, and every page can be edited visually in [Lens of Truth](../../more/lens-of-truth/).
 
 ## What it does
 
@@ -14,7 +14,7 @@ Minuet of Forest is this site: my public portfolio and docs, named after the son
 - **Two resumes**, Physics and Japanese, as web pages and as one-page PDFs generated from the same data at build time.
 - **Edits without code.** Layout pages, Markdown pages and data files are all editable in Lens of Truth, which also switches drafts on and off.
 - **Shows unfinished work honestly.** Pages that are linked but not ready show an "In progress" card instead of a missing page or placeholder text.
-- **Draws the family's logos.** A shared logo engine here generates the medallion logos for this site and my other projects.
+- **Draws the family's logos.** A shared logo engine here generates the medallion logos for this site and Luca's other projects.
 
 ## Pages
 

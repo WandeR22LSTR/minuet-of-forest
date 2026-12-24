@@ -6,6 +6,14 @@ sidebar:
   order: 99
 ---
 
+## 0.2.8 (2026-12-13)
+- Three looks to pick from in Options: Ice (the default), Remake (always dark, with small decorations) and Original. Door colours can be turned off.
+- One layout shared by every look, and a contrast check that covers them all.
+
+## 0.2.7 (2026-12-12)
+- Fixes from a code review, most of them in Serenade of Water: a rejected token no longer lets changes look saved, an edit no longer overwrites a newer note, and the cursor keeps its place when the page refreshes.
+- Tests for the queue's rules, its saving and its page.
+
 ## 0.2.6 (2026-11-26)
 - New door: Bunny Hood, with its logo.
 - New theme, Bunny Hood: golden tan and plum, light and dark.

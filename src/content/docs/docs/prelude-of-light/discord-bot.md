@@ -6,7 +6,7 @@ sidebar:
   order: 2
 ---
 
-The bot lives on my private Discord server. Its commands are named after songs from *Ocarina of Time*.
+The bot lives on Luca's private Discord server. Its commands are named after songs from *Ocarina of Time*.
 
 ## Commands
 

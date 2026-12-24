@@ -29,4 +29,4 @@ The doors are a menu for now, one choice per project, with a pane describing the
 
 ## Options
 
-Light, dark or match the device; skip the title screen; and forget this device's Serenade of Water token.
+Light, dark or match the device; one of three looks (Ice, Remake or Original); door colours on or off; skip the title screen; and forget this device's Serenade of Water token.

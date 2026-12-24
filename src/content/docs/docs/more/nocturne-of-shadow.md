@@ -1,17 +1,17 @@
 ---
 title: "Nocturne of Shadow"
-description: "My private, password-protected site, the Shadow Temple to this site's Forest Temple."
+description: "Luca's private site, the Shadow Temple to this site's Forest Temple."
 devText: true
 sidebar:
   order: 5
 ---
 
-Nocturne of Shadow is my private site, the Shadow Temple counterpart to this one. Where Minuet of Forest is public, Nocturne is password protected and meant for me, and later for friends.
+Nocturne of Shadow is Luca's private site, the Shadow Temple counterpart to this one. Where Minuet of Forest is public, Nocturne is just for Luca for now, and may open to friends later.
 
 ## What it does
 
-- **Writing, running and media in one place.** It brings together a library of my writing, a log of my running, and a dashboard of the media I'm watching, reading and playing.
-- **Private by design.** Nothing from it is published here. The only link between the two sites is the hidden medallion in this site's footer.
+- **Writing, running and media in one place.** It brings together a library of Luca's writing, a running log, and a dashboard of what Luca is watching, reading and playing.
+- **Private by design.** Nothing from it is published here. This site doesn't link to it for now; a hidden medallion in the footer is kept for when it opens.
 
 ## How it's built
 

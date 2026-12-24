@@ -6,6 +6,15 @@ sidebar:
   order: 99
 ---
 
+## 0.9.12 (2026-12-23)
+- Project docs no longer speak as Luca, their reasons were checked against each project's records, and the note at the top of each page is reworded.
+
+## 0.9.11 (2026-12-10)
+- Japanese: one menu for the class pages, and four of them go live.
+
+## 0.9.10 (2026-12-10)
+- Japanese: a page per class, with project videos that load from YouTube only when played.
+
 ## 0.9.9 (2026-12-06)
 - Project docs for Temple of Time, Prelude of Light, Ice Cavern and this site, and a "More projects" group with one page each for the smaller projects.
 - A small note on docs pages written with Claude Code during development.

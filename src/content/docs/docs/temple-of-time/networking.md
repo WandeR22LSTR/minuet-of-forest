@@ -8,17 +8,17 @@ sidebar:
 
 ## What
 
-Every device I use is on a private Tailscale mesh network. The Pi also acts as a subnet router, so devices on the mesh can reach things on the home network that can't run Tailscale themselves.
+Luca's gaming PC, laptop and phone are on a private Tailscale mesh network with the Pi. The Pi also acts as a subnet router, so devices on the mesh can reach things on the home network that can't run Tailscale themselves.
 
 ## Why
 
-Port forwarding opens a door on the home router for anyone on the internet to knock on. A mesh VPN opens nothing: devices find each other through the coordination service and connect directly and encrypted. It also works the same from home, from campus or from a phone on mobile data.
+So the devices can reach each other securely without opening any ports on the home router.
 
 ## How it works
 
 - Each device signs in to the mesh and gets its own private address on it.
-- The Pi advertises the home network as a route, so from anywhere on the mesh I can reach the gaming PC's local address, which is what Wake-on-LAN needs (see [Remote wake and sleep](../remote-wake-and-sleep/)).
-- The dashboard and other web pages are published only on the mesh with Tailscale Serve, which also gives them HTTPS. Nothing on the server is reachable from the open internet.
+- The Pi advertises the home network as a route, so the gaming PC's local address can be reached from anywhere on the mesh. A sleeping PC drops off the mesh itself, so the home network is the way to wake it (see [Remote wake and sleep](../remote-wake-and-sleep/)).
+- The dashboard is published only on the mesh with Tailscale Serve, which also gives it HTTPS.
 - Services that only need to be seen by the server itself listen on the loopback address.
 
 ## What went wrong

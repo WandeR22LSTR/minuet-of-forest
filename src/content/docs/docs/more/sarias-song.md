@@ -1,6 +1,6 @@
 ---
 title: "Saria's Song"
-description: "A Windows tray app that turns my monitors into a calm, forest-themed screensaver with live stats."
+description: "A Windows tray app that turns Luca's monitors into a calm, forest-themed screensaver with live stats."
 devText: true
 sidebar:
   order: 0
@@ -10,7 +10,7 @@ Saria's Song is a small Windows tray app whose icon is a Hylian spiral. Click it
 
 ## What it does
 
-- **A screensaver on demand.** It's not an idle timer: it starts when I ask, and any key, mouse move or click closes it, after a short grace period.
+- **A screensaver on demand.** It's not an idle timer: it starts when asked, and any key, mouse move or click closes it, after a short grace period.
 - **Live panels.** Download and upload speed with a two-minute graph; how fast chosen programs are moving data (estimates, marked as such, since Windows doesn't report a program's network use on its own); CPU use, and the graphics card's use, temperature and memory.
 - **Keeps the PC awake, politely.** It blocks only idle sleep while it's on screen and lets go the moment it closes. A deliberate sleep still works, and it never changes power plans or sleep settings.
 - **Starts itself when a game stream ends**, so the desktop isn't left showing on a remote screen.

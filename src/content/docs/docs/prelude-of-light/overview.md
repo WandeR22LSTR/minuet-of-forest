@@ -1,12 +1,12 @@
 ---
 title: "Overview"
-description: "Prelude of Light: the Discord bot and dashboard for my home server."
+description: "Prelude of Light: the Discord bot and dashboard for Luca's home server."
 devText: true
 sidebar:
   order: 1
 ---
 
-Prelude of Light is the face of my home server, [Temple of Time](../../temple-of-time/overview/): a Discord bot and a dashboard, named after the song that warps Link back to the Temple of Time. Both can wake and sleep the gaming PC, show the server's health, and tell me when something needs attention.
+Prelude of Light is the face of Luca's home server, [Temple of Time](../../temple-of-time/overview/): a Discord bot and a dashboard, named after the song that warps Link back to the Temple of Time. Both can wake and sleep the gaming PC, show the server's health, and say when something needs attention.
 
 ## What it does
 

@@ -1,6 +1,6 @@
 ---
 title: "5. Services"
-description: "Temple of Time: what runs on the server and why."
+description: "Temple of Time: what runs on the server."
 devText: true
 sidebar:
   order: 5
@@ -8,20 +8,20 @@ sidebar:
 
 ## What
 
-The services on the Pi, each in its own Docker container.
+The services on the Pi. Syncthing runs directly on the Pi; the rest each run in their own Docker container.
 
-| Service | Job | Why this one |
-|---|---|---|
-| Syncthing | Keeps folders in sync between devices, peer to peer | No cloud in the middle; also feeds the one-way copy of my notes |
-| Uptime Kuma | Checks that services and devices answer, and alerts when one doesn't | Simple, self-hosted, and its alerts can go to a webhook |
-| Smokeping | Records network latency over time | Shows whether a slow evening is the network or something else |
-| Actual | Budgeting | Self-hosted, so my finances stay on my own hardware |
-| Portainer | A web view of the containers | Quick checks and logs without a terminal |
-| Watchtower | Updates the containers' images automatically, once a week | Security fixes arrive without me remembering to pull them |
-| Prelude of Light | My Discord bot and dashboard | See [Prelude of Light](../../prelude-of-light/overview/) |
+| Service | Job |
+|---|---|
+| Syncthing | Keeps folders in sync between devices, peer to peer. It also feeds the one-way copy of Luca's notes |
+| Uptime Kuma | Checks that services and devices answer, and alerts through the Discord bot when one doesn't |
+| Smokeping | Records network latency over time. Comparing the local and internet readings shows whether a slow patch comes from the router or the provider |
+| Actual | Budgeting |
+| Portainer | A web view of the containers |
+| Watchtower | Updates the containers' images automatically, once a week |
+| Prelude of Light | The Discord bot and dashboard ([Prelude of Light](../../prelude-of-light/overview/)) |
 
 A few more containers support other projects, such as a mail bridge for a separate email tool.
 
-## Why containers
+## Why containers are disposable
 
-Each service carries its own dependencies, updates without touching the others, and can be rebuilt from a single file if something goes wrong.
+Each containerized service keeps its data in a folder on the SSD, outside its container. A container can be deleted and recreated to update or reconfigure it, and the data stays.

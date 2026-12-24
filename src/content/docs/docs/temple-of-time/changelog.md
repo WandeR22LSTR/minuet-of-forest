@@ -8,6 +8,23 @@ sidebar:
 
 Releases of the Temple of Time repository: the [Prelude of Light](../../prelude-of-light/overview/) bot and dashboard, the vault mirror and the host scripts. Before 2.0.0 the repository was called Prelude of Light.
 
+## 2.1.11 (2026-12-18)
+- Fix log: the SSD's temperature after a change to the fan curve, kept as something to watch.
+
+## 2.1.10 (2026-12-15)
+- **The first Song of Time report started by the schedule itself** (Report No. 3). The checkup before it reached GitHub with no help.
+- Fix log: the SSD runs warm, and the fan curve was changed to cool it.
+
+## 2.1.9 (2026-12-13)
+- Dashboard: stronger text contrast in both themes, an "All well" line when nothing is wrong, and shorter container and schedule lists.
+
+## 2.1.8 (2026-12-12)
+- Fixes from a review of the whole repository. Among them: a checkup is never read half-written, an unexpected restart is still reported after a long outage, and the dashboard says when its data is stale.
+- 178 tests.
+
+## 2.1.7 (2026-12-06)
+- Fix: the checkup's push script starts from a folder it can read, and logs any failure. It had failed without a message, so another week's checkup was saved but not pushed.
+
 ## 2.1.6 (2026-12-01)
 - Dashboard: the Containers card tracks the containers that support other projects alongside the bot and dashboard, and the status command and restart notice check them too.
 - Claude Code sessions can now deploy the bot and dashboard on the Pi themselves, within strict limits.
@@ -49,7 +66,7 @@ Releases of the Temple of Time repository: the [Prelude of Light](../../prelude-
 - Documentation index and maintenance guides.
 
 ## 1.2.0 (2026-11-15)
-- **Vault mirror**: a one-way, text-only mirror of my Obsidian vault to a private repository, with a guard against mass deletes.
+- **Vault mirror**: a one-way, text-only mirror of Luca's Obsidian vault to a private repository, with a guard against mass deletes.
 
 ## 1.1.0 – 1.1.1 (2026-10-18)
 - Redrawn Light Medallion logo, and a dashboard footer with the version.

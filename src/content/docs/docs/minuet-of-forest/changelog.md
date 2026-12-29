@@ -6,6 +6,9 @@ sidebar:
   order: 99
 ---
 
+## 0.9.13 (2026-12-29)
+- Resumes: GPA updated to 3.44 after Fall 2026 grades (Physics and Japanese).
+
 ## 0.9.12 (2026-12-23)
 - Project docs no longer speak as Luca, their reasons were checked against each project's records, and the note at the top of each page is reworded.
 

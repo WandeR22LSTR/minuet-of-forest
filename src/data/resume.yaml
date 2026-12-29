@@ -43,7 +43,7 @@ sections:
         role: Physics B.S., GLAS Japanese B.A.
         dates: 05/2028
         # Update after each semester's grades.
-        gpa: "3.34"
+        gpa: "3.44"
         groups:
           - title: Physics coursework
             bullets:

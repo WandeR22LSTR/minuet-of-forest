@@ -18,7 +18,7 @@ sections:
         role: GLAS Japanese B.A., Physics B.S.
         dates: 05/2028
         # Update after each semester's grades.
-        gpa: "3.34"
+        gpa: "3.44"
         note: Planned study abroad in Japan, Fall 2027
         groups:
           - title: Japanese language and area studies

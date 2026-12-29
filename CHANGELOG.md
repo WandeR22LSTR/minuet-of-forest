@@ -3,6 +3,9 @@
 The version is in `package.json` and shows in the site footer next to the medallion.
 Bump it with every release and add an entry here.
 
+## 0.9.13 (2026-12-29)
+- Resumes: GPA updated to 3.44 after Fall 2026 grades (Physics and Japanese).
+
 ## 0.9.12 (2026-12-23)
 - **Project docs: who wrote what.** The pages no longer speak as Luca. Reasons were checked against each project's own repo and cut where nothing records them; decisions on record as Luca's are credited to Luca.
 - The shared note (`devtext.note` in `copy.yaml`) is reworded, and Privacy and principles describes the split.
